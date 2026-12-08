@@ -141,6 +141,7 @@ def render(ch: Chapter, ids: IdRegistry) -> None:
             tok.attrSet("id", hid)
             ch.headings.append(Heading(int(tok.tag[1]), text, hid))
     out = md.renderer.render(tokens, md.options, {})
+    out = label_cells(out)
     out = out.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     # 裸链接只显示域名和路径，去掉 https://
     out = re.sub(r'<a href="(https?://([^"]+))">(?:https?://)?\2</a>', lambda m: f'<a href="{m[1]}">{m[2].rstrip("/")}</a>', out)
@@ -151,6 +152,22 @@ def render(ch: Chapter, ids: IdRegistry) -> None:
         out,
     )
     ch.html = out
+
+
+def label_cells(out: str) -> str:
+    """给每个表格单元格加 data-label（对应列名），窄屏下表格按卡片显示时用。"""
+
+    def table(m: re.Match) -> str:
+        t = m[0]
+        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", t, re.S)]
+
+        def row(r: re.Match) -> str:
+            k = iter(range(len(heads) or 1))
+            return re.sub(r"<td(?=[ >])", lambda _: f'<td data-label="{html.escape(heads[next(k)] if heads else "")}"', r[0])
+
+        return re.sub(r"<tr>.*?</tr>", row, t, flags=re.S)
+
+    return re.sub(r"<table>.*?</table>", table, out, flags=re.S)
 
 
 def plain(md_text: str) -> str:
