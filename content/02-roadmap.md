@@ -41,9 +41,9 @@ description: 我适合沉浸吗？什么是沉浸？从准备工具到开始沉�
 
 沉浸时会遇到大量生词，所以先把“查词 + 制卡 + 复习”这条流水线搭好：
 
-- 下载 [Fushi](https://fushi.moe/zh-cn/download)，看视频、读小说、玩游戏时点一下就能查词，再点一下就是一张带原句和原声的卡片，直接进内置的复习
+- 下载 [Fushi](https://fushi.moe/zh-cn/download)，看视频、读小说、玩游戏时点一下就能查词，再点一下就是一张带原句和原声的卡片，直接进内置的复习（默认 **RWKV 排程**，比 FSRS 更准，见[复习算法](#复习算法推荐-rwkv)）
 - 主要读小说的话，安卓上也可以用更简洁的 [Hoshi Reader](https://github.com/HuangAntimony/Hoshi-Reader-Android)
-- 想背现成卡组，或者已经习惯了 Anki，就装 [Anki](https://apps.ankiweb.net)，并在卡组设置里**开启 FSRS 算法**
+- 现成的 Anki 卡组（`.apkg`）可以直接导入 Fushi 复习，用上 RWKV；如果坚持用 [Anki](https://apps.ankiweb.net)，它没有 RWKV，至少要在卡组设置里**开启 FSRS**
 - 学英语需要自己导入英语辞典，Fushi 的推荐辞典包是给日语准备的
 
 具体见[工具](#推荐工具)一章。一开始配不明白也没关系，先用起来，以后再慢慢完善。
