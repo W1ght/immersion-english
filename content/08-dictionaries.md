@@ -58,9 +58,17 @@ description: 正版辞典（物书堂与官方在线辞典）、盗版辞典资�
 
 ## 盗版辞典
 
+[Fushi](https://fushi.moe/zh-cn/) 能直接导入 **MDX** 和 **Yomitan** 两种格式的辞典，下面两类资源都能用。
+
+### MDX 辞典
+
 - [FreeMdict 论坛](https://forum.freemdict.com)：中文圈最大的 MDX 辞典论坛，牛津、朗文、柯林斯、韦氏等主流英语辞典都有网友精制的 MDX 版本，还有大量英汉双解辞典
 
-下载到的 MDX 辞典可以直接导入 [Fushi](https://fushi.moe/zh-cn/) 使用。
+### Yomitan 辞典
+
+- [Yomitan 词典指南](https://github.com/W1ght/yomitan-guide)：中文整理的 Yomitan 词典来源、适用场景和推荐组合，英语部分见[「英语」一节](https://github.com/W1ght/yomitan-guide#英语)
+- [MarvNC/yomitan-dictionaries](https://github.com/MarvNC/yomitan-dictionaries)：最全的 Yomitan 词典目录（英文），[English-English 一节](https://github.com/MarvNC/yomitan-dictionaries#english-english)有牛津高阶、朗文、剑桥、麦克米伦等英英辞典
+- [Wiktionary to Yomitan](https://yomidevs.github.io/wiktionary-to-yomitan/download/)：从维基词典转换的辞典，开源免费、本身是合法的，英英、英汉等方向都有，覆盖词形变化和词源
 
 ## 语料查询
 
