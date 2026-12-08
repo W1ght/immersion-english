@@ -21,6 +21,7 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
+PAGES = ROOT / "pages"
 THEME = ROOT / "theme"
 OUT = ROOT / "site"
 
@@ -30,6 +31,15 @@ SITE = {
     "description": "一份中文写成的英语沉浸式学习指南，以 Refold 方法为理论基础。",
     "repo": "https://github.com/W1ght/immersion-english",
     "url": "https://w1ght.github.io/immersion-english/",
+}
+
+# 单页之外的独立页面：pages/<slug>.md -> site/<slug>/index.html
+# edit: 「在 GitHub 上编辑」指向的源文件（内容从别的仓库同步过来时填那个仓库）
+SUBPAGES = {
+    "yomitan": {
+        "edit": "https://github.com/W1ght/yomitan-guide/edit/main/README.md",
+        "nav": "Yomitan 词典库",
+    },
 }
 
 
@@ -93,10 +103,7 @@ class Chapter:
     id: str = ""
     html: str = ""
     headings: list[Heading] = field(default_factory=list)
-
-    @property
-    def source(self) -> str:
-        return f"content/{self.slug}.md"
+    edit_url: str = ""
 
 
 def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
@@ -153,18 +160,18 @@ def plain(md_text: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
-def search_entries(ch: Chapter) -> list[dict]:
+def search_entries(ch: Chapter, cap: int = 1200, prefix: str = "") -> list[dict]:
     entries = []
     chunks = re.split(r"(?m)^(#{2,3} .*)$", ch.body_md)
     heads = iter(ch.headings)
-    entries.append({"t": ch.title, "p": ch.title, "u": f"#{ch.id}", "x": (ch.description + " " + plain(chunks[0]))[:400]})
+    entries.append({"t": ch.title, "p": ch.title, "u": f"{prefix}#{ch.id}", "x": (ch.description + " " + plain(chunks[0]))[:400]})
     for k in range(1, len(chunks), 2):
         h = next(heads)
-        entries.append({"t": h.text, "p": ch.title, "u": f"#{h.id}", "x": plain(chunks[k + 1])[:1200]})
+        entries.append({"t": h.text, "p": ch.title, "u": f"{prefix}#{h.id}", "x": plain(chunks[k + 1])[:cap]})
     return entries
 
 
-def sidebar_html(chapters: list[Chapter]) -> str:
+def sidebar_html(chapters: list[Chapter], before: list[tuple[str, str, str]] = (), after: list[tuple[str, str, str]] = ()) -> str:
     """树状目录：章 → 二级标题 → 三级标题，有子项的节点可以展开 / 折叠。"""
 
     def node(level: int, href: str, label: str, kids: str, lead: str = "") -> str:
@@ -179,7 +186,11 @@ def sidebar_html(chapters: list[Chapter]) -> str:
             f'<div class="row">{twisty}<a href="{href}">{lead}<span class="label">{label}</span></a></div>{sub}</div>'
         )
 
-    out = []
+    def link(item: tuple[str, str, str]) -> str:
+        href, label, ico = item
+        return node(1, href, html.escape(label), "", f'<span class="nav-icon">{icon(ico)}</span>')
+
+    out = [link(i) for i in before]
     for ch in chapters:
         h2_nodes = []
         h3_buf: list[str] = []
@@ -199,6 +210,7 @@ def sidebar_html(chapters: list[Chapter]) -> str:
                 h2_nodes.append(node(3, f"#{h.id}", html.escape(h.text), ""))
         flush()
         out.append(node(1, f"#{ch.id}", ch.title, "".join(h2_nodes), f'<span class="nav-icon">{icon(ch.icon)}</span>'))
+    out += [link(i) for i in after]
     return f'<div class="tree">{"".join(out)}</div>'
 
 
@@ -210,16 +222,17 @@ def chapter_html(ch: Chapter, n: int) -> str:
   <div class="prose">
     {ch.html}
   </div>
-  <a class="edit-link" href="{SITE["repo"]}/edit/main/{ch.source}" target="_blank" rel="noopener">{icon("edit")}在 GitHub 上编辑本章</a>
+  <a class="edit-link" href="{ch.edit_url}" target="_blank" rel="noopener">{icon("edit")}在 GitHub 上编辑本章</a>
 </section>'''
 
 
-def build() -> None:
-    chapters: list[Chapter] = []
-    for f in sorted(CONTENT.glob("*.md")):
+def load(files: list[Path], edit_url=None) -> list[Chapter]:
+    chapters = []
+    for f in files:
         meta, body = parse_front_matter(f.read_text(encoding="utf-8"))
-        chapters.append(Chapter(f.stem, meta["title"], meta.get("icon", "article"), meta.get("description", ""), body))
-
+        ch = Chapter(f.stem, meta["title"], meta.get("icon", "article"), meta.get("description", ""), body)
+        ch.edit_url = edit_url or f"{SITE['repo']}/edit/main/{f.relative_to(ROOT).as_posix()}"
+        chapters.append(ch)
     ids = IdRegistry()
     for ch in chapters:  # 章节 id 先占位，小节同名时自动加后缀
         ch.id = ids.take(slugify(ch.title))
@@ -239,6 +252,39 @@ def build() -> None:
         ch.html = re.sub(r'href="#([^"]+)"', fix, ch.html)
     if missing:
         sys.exit("找不到这些锚点：\n  " + "\n  ".join(missing))
+    return chapters
+
+
+def write_page(out_dir: Path, base: str, title: str, chapters: list[Chapter], sidebar: str, index: list[dict]) -> None:
+    """base: 从这一页回到 site/ 根目录的相对前缀（"" 或 "../"）。"""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tpl = (THEME / "base.html").read_text(encoding="utf-8")
+    page = (
+        tpl.replace("{{title}}", html.escape(title))
+        .replace("{{description}}", html.escape(chapters[0].description if base else SITE["description"]))
+        .replace("{{site_name}}", SITE["name"])
+        .replace("{{repo}}", SITE["repo"])
+        .replace("{{sidebar}}", sidebar)
+        .replace("{{chapters}}", "\n".join(chapter_html(ch, n) for n, ch in enumerate(chapters, 1)))
+        .replace("{{year}}", str(date.today().year))
+    )
+    page = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: icon(m[1]), page)
+
+    # 每页一份搜索索引（含其他页面的条目），文件名按内容哈希区分
+    data = ("window.SEARCH_INDEX=" + json.dumps(index, ensure_ascii=False) + ";").encode("utf-8")
+    name = f"search-index-{hashlib.sha1(data).hexdigest()[:8]}.js"
+    (OUT / "assets" / name).write_bytes(data)
+    page = page.replace('"assets/search-index.js"', f'"{base}assets/{name}"')
+    # 资源地址带上内容哈希，更新后浏览器不会继续用旧缓存
+    for asset in ("palette.css", "style.css", "app.js"):
+        digest = hashlib.sha1((OUT / "assets" / asset).read_bytes()).hexdigest()[:8]
+        page = page.replace(f'"assets/{asset}"', f'"{base}assets/{asset}?v={digest}"')
+    (out_dir / "index.html").write_text(page, encoding="utf-8")
+
+
+def build() -> None:
+    chapters = load(sorted(CONTENT.glob("*.md")))
+    subs = {slug: load([PAGES / f"{slug}.md"], cfg["edit"]) for slug, cfg in SUBPAGES.items()}
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -246,27 +292,25 @@ def build() -> None:
     for f in ("palette.css", "style.css", "app.js"):
         shutil.copy(THEME / f, OUT / "assets" / f)
 
-    tpl = (THEME / "base.html").read_text(encoding="utf-8")
-    page = (
-        tpl.replace("{{title}}", html.escape(SITE["title"]))
-        .replace("{{description}}", html.escape(SITE["description"]))
-        .replace("{{site_name}}", SITE["name"])
-        .replace("{{repo}}", SITE["repo"])
-        .replace("{{sidebar}}", sidebar_html(chapters))
-        .replace("{{chapters}}", "\n".join(chapter_html(ch, n) for n, ch in enumerate(chapters, 1)))
-        .replace("{{year}}", str(date.today().year))
-    )
-    page = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: icon(m[1]), page)
+    main_entries = [e for ch in chapters for e in search_entries(ch)]
+    sub_entries = {slug: [e for ch in chs for e in search_entries(ch, cap=6000)] for slug, chs in subs.items()}
 
-    index = [e for ch in chapters for e in search_entries(ch)]
-    (OUT / "assets" / "search-index.js").write_text(
-        "window.SEARCH_INDEX=" + json.dumps(index, ensure_ascii=False) + ";", encoding="utf-8"
-    )
-    # 资源地址带上内容哈希，更新后浏览器不会继续用旧缓存
-    for name in ("palette.css", "style.css", "app.js", "search-index.js"):
-        digest = hashlib.sha1((OUT / "assets" / name).read_bytes()).hexdigest()[:8]
-        page = page.replace(f'"assets/{name}"', f'"assets/{name}?v={digest}"')
-    (OUT / "index.html").write_text(page, encoding="utf-8")
+    def shifted(entries: list[dict], prefix: str) -> list[dict]:
+        return [{**e, "u": prefix + e["u"]} for e in entries]
+
+    # 主页面：侧边栏末尾挂各独立页面的入口
+    links = [(f"{slug}/", cfg["nav"], "book") for slug, cfg in SUBPAGES.items()]
+    index = main_entries + [e for slug, es in sub_entries.items() for e in shifted(es, f"{slug}/")]
+    write_page(OUT, "", SITE["title"], chapters, sidebar_html(chapters, after=links), index)
+
+    for slug, chs in subs.items():
+        back = [("../", "返回学习指南", "arrow_back")]
+        others = [(f"../{s}/", c["nav"], "book") for s, c in SUBPAGES.items() if s != slug]
+        index = sub_entries[slug] + shifted(main_entries, "../") + [
+            e for s, es in sub_entries.items() if s != slug for e in shifted(es, f"../{s}/")
+        ]
+        title = f"{chs[0].title} · {SITE['title']}"
+        write_page(OUT / slug, "../", title, chs, sidebar_html(chs, before=back, after=others), index)
 
     # 旧的分章节地址跳转到单页对应位置（保留 #小节）
     for ch in chapters:
@@ -279,7 +323,7 @@ def build() -> None:
             encoding="utf-8",
         )
 
-    print(f"built 1 page ({len(chapters)} chapters), {len(index)} search entries -> {OUT}")
+    print(f"built {1 + len(subs)} pages ({len(chapters)} chapters + {', '.join(subs)}), {len(index)} search entries -> {OUT}")
 
 
 if __name__ == "__main__":

@@ -9,9 +9,11 @@
 | 路径 | 内容 |
 | --- | --- |
 | `content/*.md` | 正文，每个文件是一章，构建后拼成一个单页。文件名决定顺序，开头的 `title / icon / description` 决定章节标题、图标和简介 |
+| `pages/*.md` | 单页之外的独立页面，构建成 `site/<名字>/`，在 `build.py` 的 `SUBPAGES` 里登记。`pages/yomitan.md` 由 `tools/sync_yomitan.py` 从 [yomitan-guide](https://github.com/W1ght/yomitan-guide) 同步，别直接改 |
 | `theme/` | 网站模板（`base.html`）、样式（`style.css`）、脚本（`app.js`）和配色（`palette.css`） |
 | `build.py` | 把 `content/` 构建成单页网站 `site/index.html`（侧边栏目录 + 搜索），并为旧的分章节地址生成跳转页 |
 | `tools/gen_palette.py` | 用种子色生成 Material 3 配色 |
+| `tools/sync_yomitan.py` | 把 yomitan-guide 的 README 同步成 `pages/yomitan.md` |
 
 推送到 `main` 后，GitHub Actions 会自动构建并发布到 GitHub Pages。
 
