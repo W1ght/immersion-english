@@ -12,18 +12,18 @@ description: 美剧、英剧、动画和 YouTube：最适合起步的沉浸方�
 
 | 平台 | 推荐度 | 优点 | 缺点 |
 | --- | --- | --- | --- |
-| Netflix | ⭐⭐⭐⭐⭐ | 几乎所有片都有英文字幕（含 CC），配合 Language Reactor / asbplayer 体验最好 | 片源因地区而异 |
-| Disney+ | ⭐⭐⭐⭐ | 动画、漫威、星战，英文字幕齐全 | 片源相对单一 |
-| Max (HBO) | ⭐⭐⭐⭐ | 高质量剧集多 | 部分地区无法使用 |
-| Amazon Prime Video | ⭐⭐⭐ | 片源多，价格低 | 界面和字幕体验一般 |
-| Apple TV+ | ⭐⭐⭐ | 原创剧质量高，字幕好 | 片源少 |
-| BBC iPlayer | ⭐⭐⭐ | 英音语料首选，大部分免费 | 需英国网络 |
+| [Netflix](https://www.netflix.com) | ⭐⭐⭐⭐⭐ | 几乎所有片都有英文字幕（含 CC） | 片源因地区而异 |
+| [Disney+](https://www.disneyplus.com) | ⭐⭐⭐⭐ | 动画、漫威、星战，英文字幕齐全 | 片源相对单一 |
+| [Max (HBO)](https://www.hbomax.com) | ⭐⭐⭐⭐ | 高质量剧集多 | 部分地区无法使用 |
+| [Amazon Prime Video](https://www.primevideo.com) | ⭐⭐⭐ | 片源多，价格低 | 界面和字幕体验一般 |
+| [Apple TV+](https://tv.apple.com) | ⭐⭐⭐ | 原创剧质量高，字幕好 | 片源少 |
+| [BBC iPlayer](https://www.bbc.co.uk/iplayer) | ⭐⭐⭐ | 英音语料首选，大部分免费 | 需英国网络 |
 
-- **JustWatch**：查想看的片在哪个流媒体上有
+- **[JustWatch](https://www.justwatch.com)**：查想看的片在哪个流媒体上有
 
 ### 字幕获取
 
-- OpenSubtitles、Addic7ed（美剧字幕更新快）
+- [OpenSubtitles](https://www.opensubtitles.org)、[Addic7ed](https://www.addic7ed.com)（美剧字幕更新快）
 - 尽量选 **SDH / CC 字幕**（包含音效描述，和台词对得更准）
 
 ### 难度建议
@@ -50,7 +50,7 @@ description: 美剧、英剧、动画和 YouTube：最适合起步的沉浸方�
 YouTube 是英语学习者最大的优势——**你感兴趣的任何话题，都有英语母语者在做视频**。
 
 - 打开英文自动字幕 / 作者上传的字幕
-- 用 Language Reactor 或 asbplayer 挂双语字幕、逐句暂停
+- 视频和字幕下载到本地后，可以用 [Fushi](https://fushi.moe/zh-cn/) 打开，点字幕查词、一键制卡、逐句重复
 - 把 YouTube 的语言和地区设置成英语，让推荐算法给你推英文内容
 - 选你本来就关心的领域：游戏、科技、编程、健身、做饭、历史……
-- 偏“学习向”的频道（English with Lucy、Rachel's English、BBC Learning English 等）**适量**看，重点还是母语者给母语者做的内容
+- 偏“学习向”的频道（[English with Lucy](https://www.youtube.com/@EnglishwithLucy)、[Rachel's English](https://www.youtube.com/@RachelsEnglish)、[BBC Learning English](https://www.bbc.co.uk/learningenglish) 等）**适量**看，重点还是母语者给母语者做的内容

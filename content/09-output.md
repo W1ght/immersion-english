@@ -11,14 +11,14 @@ Refold 建议在积累了足够输入后再开始大量输出。已经有一定�
 - **跟读（Shadowing）**：选一段喜欢的音频，延迟半拍跟着说，模仿语调和节奏
 - **自言自语**：用英语描述自己正在做的事
 - **写日记**：然后用 AI 或语伴帮你改，重点看“地道的说法应该是什么”
-- **找语伴**：HelloTalk、Tandem 等语言交换 App；或 italki 上找付费老师纯聊天
+- **找语伴**：[HelloTalk](https://www.hellotalk.com)、[Tandem](https://www.tandem.net) 等语言交换 App；或 [italki](https://www.italki.com) 上找付费老师纯聊天
 - **AI 对话**：可以用大模型练口语，但别完全替代真人
 
 ## 一些英语母语者 / 学习者社区的方法论
 
 - **Refold**：<https://refold.la> — 本指南的理论基础，有 Discord 社区
-- **r/languagelearning**、**r/EnglishLearning**（Reddit）：学习者讨论
-- **AJATT / The Moe Way**：本来是日语圈的方法论，但思路（全面沉浸、句子卡、SRS）完全适用于英语
+- **[r/languagelearning](https://www.reddit.com/r/languagelearning/)**、**[r/EnglishLearning](https://www.reddit.com/r/EnglishLearning/)**（Reddit）：学习者讨论
+- **[AJATT / The Moe Way](https://learnjapanese.moe)**：本来是日语圈的方法论，但思路（全面沉浸、句子卡、SRS）完全适用于英语
 
 ## 附录
 

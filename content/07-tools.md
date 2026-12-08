@@ -1,29 +1,82 @@
 ---
 title: 工具
 icon: build
-description: Anki、Yomitan、Language Reactor、asbplayer 等通用工具。
+description: 只推荐四个：Fushi、Hoshi Reader、Anki、物书堂辞书，够用了。
 ---
 
-## 泛用工具介绍
+## 推荐工具
 
-下文介绍的是不专门用于某一类语料的泛用工具。
+工具不在多，**查词 + 制卡 + 复习**这条流水线顺手就够了。本指南只推荐下面四个：
+
+| 工具 | 平台 | 用来做什么 |
+| --- | --- | --- |
+| [Fushi](https://fushi.moe/zh-cn/) | Windows / macOS / Linux / Android / iOS | 看视频、读书、听有声书、玩游戏时点词查词、一键制卡，内置复习 |
+| [Hoshi Reader](https://github.com/HuangAntimony/Hoshi-Reader-Android) | Android（iOS / 桌面另有版本） | 专注读 EPUB 小说，查词制卡、有声书同步、墨水屏模式 |
+| [Anki](https://apps.ankiweb.net) | 全平台 | 间隔重复复习，背现成卡组 |
+| [物书堂 辞書](https://www.monokakido.jp/ja/dictionaries/app/) | iOS / macOS | 正版辞典，排版和查词体验最好 |
+
+### Fushi
+
+[Fushi](https://fushi.moe/zh-cn/) 是一款免费开源的沉浸式语言学习应用，支持 Windows、macOS、Linux、Android、iOS。它把“看内容 → 查词 → 制卡 → 复习”整合在一个 App 里：
+
+- **视频**：打开本地视频或 Jellyfin / Emby / Plex 媒体库，点字幕里的单词就能查词；支持外挂和内封字幕，可以逐句跳转、重复本句，也能开副字幕做双语过渡
+- **阅读**：导入 EPUB / PDF / TXT，点正文查词；配上有声书音频和字幕，可以逐句高亮跟读
+- **游戏**：Windows 上可以用文本 Hook 或 OCR 把游戏台词接进来查词
+- **制卡与复习**：点加号生成带原句、截图和原声的卡片，默认进内置的 Fushi 复习（RWKV 或 FSRS-7 排程），也可以改发到 Anki
+- **辞典**：可以直接导入 Yomitan 格式和 MDX 格式的辞典
+
+**学英语要注意**：Fushi 的新手引导和推荐辞典包是按日语准备的。能查哪种语言取决于你导入的辞典，学英语需要自己导入英语辞典：
+
+- Yomitan 格式的英语辞典可以在 [Yomitan 辞典列表](https://yomitan.wiki/dictionaries/)里找（英英、英汉都有）
+- 手上有 MDX 格式的英语辞典，也可以直接导入，见[辞典与语料库](#盗版辞典)一章
+
+相关链接：[下载](https://fushi.moe/zh-cn/download) · [常见问题](https://fushi.moe/faq) · [导入辞典](https://fushi.moe/faq/dictionaries) · [GitHub](https://github.com/hajisensai/Fushi)
+
+### Hoshi Reader
+
+如果你主要读小说，Hoshi Reader 比 Fushi 更简洁。
+
+[Hoshi Reader Android](https://github.com/HuangAntimony/Hoshi-Reader-Android) 是一款 EPUB 阅读器，**明确支持英语**（同时支持日语、中文、韩语）：
+
+- 导入 Yomitan 辞典点词查词，一键做成 Anki 卡片
+- 有声书逐句同步，支持 TTS 朗读
+- 可以按语言自动切换辞典、阅读和制卡配置
+- 墨水屏模式、音量键翻页
+
+下载：[GitHub Releases](https://github.com/HuangAntimony/Hoshi-Reader-Android/releases/latest)
+
+另外还有 [iOS 版](https://apps.apple.com/app/hoshi-reader/id6758244332)和[桌面版](https://github.com/Manhhao/Hoshi-Reader-Desktop)（Windows / macOS），它们目前主要面向日语，读英文书是否顺手请以实际体验为准。
 
 ### Anki
 
-Anki，取名自日语「暗記（あんき）」，是世界上使用最广泛的间隔重复记忆系统（SRS），也是本指南最重要的工具。
+[Anki](https://apps.ankiweb.net)，取名自日语「暗記（あんき）」，是世界上使用最广泛的间隔重复记忆系统（SRS）。你可以把想记住的任何东西交给它，用最少的时间达到最好的记忆效果。
 
-- Anki 官网：<https://apps.ankiweb.net>
+- 官网：<https://apps.ankiweb.net>
 - 官方手册：<https://docs.ankiweb.net>
 
-你可以把想记住的任何材料交给 Anki，它能用最少的学习时间达到最好的记忆效果。
+Anki 内置了 **FSRS**，这是目前最好的间隔重复算法之一。但 **Anki 的默认算法是 SM-2**（三十多年前的算法），请务必在卡组设置里**手动开启 FSRS**。
 
-Anki 内置了 **FSRS**，这是目前最好的间隔重复算法之一。但是 **Anki 的默认算法是 SM-2**（三十多年前的算法），请务必在卡组设置中**手动开启 FSRS**。
+如果你用 Fushi，也可以不装 Anki：Fushi 复习能直接导入 Anki 的 `.apkg` 卡组。
 
-#### Anki FAQ
+### 推荐卡组
+
+入门可以背 [5mdld](https://github.com/5mdld?tab=repositories) 做的两套英语卡组。**量都非常大，不建议背完，入个门就够了**：
+
+- [Oxford 5k CEFR + COCA 20k](https://github.com/5mdld/anki-english-oald-decks)（也可以从 [AnkiWeb](https://ankiweb.net/shared/info/1383468581) 下载）：
+  - 数据来自牛津高阶（OALD），带英美音和例句，可以打开中文翻译
+  - 分成 CEFR A1～C1 核心词（约 1.1 万张卡）和 COCA 词频扩展（约 3.1 万张卡）
+  - **建议只背 CEFR 部分里你还不会的等级**（比如从 A2 或 B1 开始），背到 B1～B2 就可以转向沉浸，靠自己制卡
+- [Merriam-Webster Learner's 60k](https://github.com/5mdld/anki-english-mwld-decks)：
+  - 6 万个高频词，释义、例句和发音来自韦氏学习词典
+  - 偏美式英语，同样只背最前面的高频部分就行
+
+每个义项是一张卡，已经认识的直接暂停（Suspend）掉，别浪费时间。
+
+#### Anki 常见问题
 
 **1. 卡组导入时报错**
 
-大概率是从非官方网站下载了旧版 Anki。请从官网下载最新版。
+大概率是从非官方网站下载了旧版 Anki。请从[官网](https://apps.ankiweb.net)下载最新版。
 
 **2. 四个按钮该怎么选？**
 
@@ -42,61 +95,21 @@ Anki 内置了 **FSRS**，这是目前最好的间隔重复算法之一。但是
 
 先确保开启了 FSRS。如果你不信任 Anki 的排程算法，请不要使用 Anki。如果按钮上的时间会干扰你选择，可以在设置中关闭显示。
 
-**4. 卡片正面要开发音吗？**
+**4. 卡片正面要放发音吗？**
 
 看你练的是什么：
+
 - 想练**阅读识词**：正面只放单词和例句，不放发音
 - 想练**听力辨音**：可以单独做一张“听音卡”（正面只有音频），但不要和阅读卡混在一起
 
 **5. 卡片应该怎么做？**
 
-推荐“**句子卡**”：正面是你在沉浸中遇到的**原句**（生词高亮），背面是释义、音标、发音、截图/音频。比孤立地背单词效果好得多。
+推荐“**句子卡**”：正面是你在沉浸中遇到的**原句**（生词高亮），背面是释义、音标、发音、截图或音频。比孤立地背单词效果好得多。用 Fushi 或 Hoshi Reader 制卡，默认就是这种卡。
 
-### Yomitan
+### 物书堂 辞書
 
-Yomitan 是一个用于查词的浏览器插件，鼠标悬停（按住 Shift）即可查词，并可一键 Anki 制卡。它最初为日语开发，**现已支持英语**（包括词形还原，如 *ran → run*）。
+[物书堂（物書堂）的「辞書」App](https://www.monokakido.jp/ja/dictionaries/app/) 是最好的正版辞书 App，仅支持 iOS / macOS。排版精良，查词体验极佳；缺点是每本辞典都要单独购买，而且不便宜。
 
-- GitHub：<https://github.com/yomidevs/yomitan>
-- Yomitan 可以监听剪贴板，从而与 mpv、游戏 hook 工具等联动，是仅次于 Anki 的第二重要工具
-
-#### Yomitan 辞典
-
-- **英英 / 英汉辞典**：Yomitan 官方文档列出了基于 Wiktionary 的 **kaikki-to-yomitan** 系列辞典（英英、英汉等多个语言对），从这里入手即可
-- 也可以把 MDX 格式的辞典转换为 Yomitan 格式（社区有转换工具，效果因辞典而异）
-- **词频辞典**：基于 COCA / SUBTLEX 等语料库的词频，帮你判断一个词值不值得记
-
-#### Yomitan 制卡
-
-配置起来比较复杂，但配好之后一劳永逸，不要怕麻烦😋
-
-- 制卡模板可以用 Yomitan 自带的默认字段映射，或自己做一个包含「单词 / 音标 / 句子 / 释义 / 音频 / 截图」的模板
-- 发音音频可以使用 Yomitan 内置的音频源（如 Wiktionary 录音），或自建音频服务器
-
-### Language Reactor
-
-浏览器插件，用于 **Netflix / YouTube**：
-
-- 同时显示英文和中文字幕（初期可用，后期要关掉中文）
-- 自动在每句后暂停、一键重播当前句
-- 点击单词查词，收藏生词
-- 免费版够用，付费版有更多功能
-
-### asbplayer
-
-一个主要用于在线流媒体和本地视频的字幕播放工具，支持 Netflix / YouTube / 本地视频等，可代替 mpvacious 完成一整套“截图 + 截音频 + 制卡”的流程。
-
-- <https://github.com/killergerbah/asbplayer>
-
-### mpv + mpvacious
-
-- **mpv**：可高度客制化的本地视频播放器
-- **mpvacious**：将 mpv 与 Anki 联动，一键把当前字幕对应的画面和音频截取放入 Anki 卡片。和语言无关，英语同样适用
-- <https://github.com/Ajatt-Tools/mpvacious>
-
-### Condenser / 音频压缩
-
-把带字幕的视频/音频中**无人说话的片段删掉**，只保留有台词的部分，用于被动泛听，效率更高。
-
-### SubPlz
-
-把小说原文和有声书音频对齐，生成带字幕的有声书，实现“边听边读”。
+- 推荐在**日区 App Store** 购买，价格最便宜
+- **每年四月全场打折**，错过等一年
+- 物书堂上架了牛津、柯林斯 COBUILD 等多本英英辞典，具体推荐见[辞典与语料库](#物书堂-辞書ios--macos)一章
