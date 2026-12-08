@@ -38,7 +38,7 @@ SITE = {
 SUBPAGES = {
     "yomitan": {
         "edit": "https://github.com/W1ght/yomitan-guide/edit/main/README.md",
-        "nav": "Yomitan 词典库",
+        "nav": "Yomitan 词典指南",
     },
 }
 
@@ -142,6 +142,8 @@ def render(ch: Chapter, ids: IdRegistry) -> None:
             ch.headings.append(Heading(int(tok.tag[1]), text, hid))
     out = md.renderer.render(tokens, md.options, {})
     out = out.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+    # 裸链接只显示域名和路径，去掉 https://
+    out = re.sub(r'<a href="(https?://([^"]+))">(?:https?://)?\2</a>', lambda m: f'<a href="{m[1]}">{m[2].rstrip("/")}</a>', out)
     out = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', out)
     out = re.sub(
         r'<(h[23]) id="([^"]+)">(.*?)</\1>',
@@ -255,7 +257,7 @@ def load(files: list[Path], edit_url=None) -> list[Chapter]:
     return chapters
 
 
-def write_page(out_dir: Path, base: str, title: str, chapters: list[Chapter], sidebar: str, index: list[dict]) -> None:
+def write_page(out_dir: Path, base: str, title: str, chapters: list[Chapter], sidebar: str, index: list[dict], links: list[tuple[str, str, str]]) -> None:
     """base: 从这一页回到 site/ 根目录的相对前缀（"" 或 "../"）。"""
     out_dir.mkdir(parents=True, exist_ok=True)
     tpl = (THEME / "base.html").read_text(encoding="utf-8")
@@ -265,6 +267,8 @@ def write_page(out_dir: Path, base: str, title: str, chapters: list[Chapter], si
         .replace("{{site_name}}", SITE["name"])
         .replace("{{repo}}", SITE["repo"])
         .replace("{{sidebar}}", sidebar)
+        .replace("{{drawer_links}}", "".join(f'<a class="drawer-link" href="{h}">{icon(i)}<span>{html.escape(l)}</span></a>' for h, l, i in links))
+        .replace("{{body_class}}", "page-wide" if base else "")
         .replace("{{chapters}}", "\n".join(chapter_html(ch, n) for n, ch in enumerate(chapters, 1)))
         .replace("{{year}}", str(date.today().year))
     )
@@ -298,10 +302,10 @@ def build() -> None:
     def shifted(entries: list[dict], prefix: str) -> list[dict]:
         return [{**e, "u": prefix + e["u"]} for e in entries]
 
-    # 主页面：侧边栏末尾挂各独立页面的入口
+    # 主页面：搜索框下方放各独立页面的入口按钮
     links = [(f"{slug}/", cfg["nav"], "book") for slug, cfg in SUBPAGES.items()]
     index = main_entries + [e for slug, es in sub_entries.items() for e in shifted(es, f"{slug}/")]
-    write_page(OUT, "", SITE["title"], chapters, sidebar_html(chapters, after=links), index)
+    write_page(OUT, "", SITE["title"], chapters, sidebar_html(chapters), index, links)
 
     for slug, chs in subs.items():
         back = [("../", "返回学习指南", "arrow_back")]
@@ -310,7 +314,7 @@ def build() -> None:
             e for s, es in sub_entries.items() if s != slug for e in shifted(es, f"../{s}/")
         ]
         title = f"{chs[0].title} · {SITE['title']}"
-        write_page(OUT / slug, "../", title, chs, sidebar_html(chs, before=back, after=others), index)
+        write_page(OUT / slug, "../", title, chs, sidebar_html(chs), index, back + others)
 
     # 旧的分章节地址跳转到单页对应位置（保留 #小节）
     for ch in chapters:

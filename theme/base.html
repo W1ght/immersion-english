@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="assets/palette.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="{{body_class}}">
 <a class="skip" href="#main">跳到正文</a>
 
 <div class="layout">
@@ -29,6 +29,7 @@
     <button class="search-field" type="button" data-open-search>
       {{icon:search}}<span>搜索</span><kbd>/</kbd>
     </button>
+    {{drawer_links}}
     <nav class="drawer-nav" id="drawer-nav">{{sidebar}}</nav>
     <div class="drawer-foot">
       <div class="segmented" role="radiogroup" aria-label="主题">

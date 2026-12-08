@@ -80,6 +80,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .search-field:hover { border-radius: var(--r-sm); }
 .search-field .icon { width: 18px; height: 18px; }
 .search-field span { flex: 1; }
+.drawer-link {
+  display: flex; align-items: center; gap: 10px;
+  height: 40px; margin: 8px 4px 0; padding: 0 14px;
+  border-radius: var(--r-full);
+  background: var(--md-primary-container); color: var(--md-on-primary-container);
+  font-size: 14px; font-weight: 700; text-decoration: none;
+  transition: border-radius var(--dur) var(--ease-spatial);
+}
+.drawer-link:hover { border-radius: var(--r-sm); }
+.drawer-link .icon { width: 18px; height: 18px; flex: none; }
+.drawer-link span { flex: 1; }
 kbd {
   padding: 0 7px; border-radius: 6px;
   background: var(--md-surface); font-family: var(--mono); font-size: 11px; line-height: 20px;
@@ -157,6 +168,9 @@ kbd {
 /* ---------------- 正文区 ---------------- */
 .content { min-width: 0; padding: 24px 48px 0; }
 .chapter { max-width: 920px; margin: 0 auto 88px; }
+.page-wide .chapter { max-width: none; }
+.page-wide .prose td { max-width: 36em; }
+.prose td a { overflow-wrap: anywhere; }
 
 .chapter-head { margin: 8px 0 28px; padding-bottom: 18px; border-bottom: 1px solid var(--md-outline-variant); }
 .chapter-title { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; color: var(--md-on-surface); }
