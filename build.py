@@ -219,7 +219,7 @@ def index_body(pages: list[Page], pages_by_slug: dict[str, Page], changelog: Pag
     )
 
     quick = [
-        ("02-roadmap", "从哪里开始", "按词汇量判断起点，给新手和“哑巴英语”各一条路线。"),
+        ("02-roadmap", "从哪里开始", "我适合沉浸吗？从准备工具到开始沉浸，一步一步来。"),
         ("03-media", "挑选语料", "影视、播客、小说、游戏怎么选，难度怎么判断。"),
         ("07-tools", "配置工具", "Anki + Yomitan + 播放器，一键查词制卡。"),
     ]

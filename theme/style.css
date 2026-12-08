@@ -560,3 +560,25 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* 折叠块 */
+.prose details {
+  margin: 0 0 20px; padding: 0 24px;
+  border-radius: var(--r-lg);
+  background: var(--md-surface-container);
+  transition: border-radius var(--dur) var(--ease-spatial);
+}
+.prose details[open] { padding-bottom: 8px; border-radius: var(--r-xl); }
+.prose summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 56px; cursor: pointer; list-style: none;
+  font-weight: 800;
+}
+.prose summary::-webkit-details-marker { display: none; }
+.prose summary::after {
+  content: ""; flex: none; width: 10px; height: 10px;
+  border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform var(--dur) var(--ease-spatial);
+}
+.prose details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
