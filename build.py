@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import html
 from urllib.parse import unquote
 import json
@@ -235,6 +236,15 @@ def build() -> None:
         .replace("{{year}}", str(date.today().year))
     )
     page = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: icon(m[1]), page)
+
+    index = [e for ch in chapters for e in search_entries(ch)]
+    (OUT / "assets" / "search-index.js").write_text(
+        "window.SEARCH_INDEX=" + json.dumps(index, ensure_ascii=False) + ";", encoding="utf-8"
+    )
+    # 资源地址带上内容哈希，更新后浏览器不会继续用旧缓存
+    for name in ("palette.css", "style.css", "app.js", "search-index.js"):
+        digest = hashlib.sha1((OUT / "assets" / name).read_bytes()).hexdigest()[:8]
+        page = page.replace(f'"assets/{name}"', f'"assets/{name}?v={digest}"')
     (OUT / "index.html").write_text(page, encoding="utf-8")
 
     # 旧的分章节地址跳转到单页对应位置（保留 #小节）
@@ -248,10 +258,6 @@ def build() -> None:
             encoding="utf-8",
         )
 
-    index = [e for ch in chapters for e in search_entries(ch)]
-    (OUT / "assets" / "search-index.js").write_text(
-        "window.SEARCH_INDEX=" + json.dumps(index, ensure_ascii=False) + ";", encoding="utf-8"
-    )
     print(f"built 1 page ({len(chapters)} chapters), {len(index)} search entries -> {OUT}")
 
 
