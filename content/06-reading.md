@@ -20,7 +20,7 @@ description: 小说、分级读物、游戏和漫画的来源、难度与工具�
 - 牛津书虫（Oxford Bookworms）
 - 企鹅分级读物（Penguin Readers）
 - 剑桥英语读物（Cambridge English Readers）
-- 国内也有《书虫》中英对照版，但建议直接读纯英文
+- 《书虫》也有中英对照版，但建议直接读纯英文
 
 ### 难度建议
 

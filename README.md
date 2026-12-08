@@ -1,6 +1,6 @@
 # 英语沉浸学习指南
 
-面向中文母语者的英语沉浸式学习指南，以 Refold 方法为理论基础。
+一份中文写成的英语沉浸式学习指南，以 Refold 方法为理论基础。
 
 **在线阅读：<https://w1ght.github.io/immersion-english/>**
 

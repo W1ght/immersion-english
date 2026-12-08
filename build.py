@@ -26,7 +26,7 @@ OUT = ROOT / "site"
 SITE = {
     "name": "Immersion English",
     "title": "英语沉浸学习指南",
-    "description": "面向中文母语者的英语沉浸式学习指南，以 Refold 方法为理论基础。",
+    "description": "一份中文写成的英语沉浸式学习指南，以 Refold 方法为理论基础。",
     "repo": "https://github.com/W1ght/immersion-english",
     "url": "https://w1ght.github.io/immersion-english/",
 }
@@ -253,7 +253,7 @@ def index_body(pages: list[Page], pages_by_slug: dict[str, Page], changelog: Pag
     return f'''
 <section class="hero-grid">
   <div class="hero">
-    <p class="eyebrow"><span class="dot"></span>Refold 方法 · 面向中文母语者</p>
+    <p class="eyebrow"><span class="dot"></span>Refold 方法 · 可理解输入</p>
     <h1 class="display">把英语，<br>过成日常。</h1>
     <p class="hero-lead">不再背单词书、刷题。用你本来就喜欢的美剧、播客、小说和游戏，大量可理解输入，再配合 Anki 记住遇到的生词。</p>
     <div class="hero-actions">
