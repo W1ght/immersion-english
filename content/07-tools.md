@@ -59,7 +59,11 @@ description: 只推荐四个：Fushi、Hoshi Reader、Anki、物书堂辞书，�
 - 官网：<https://apps.ankiweb.net>
 - 官方手册：<https://docs.ankiweb.net>
 
-**现在更推荐用 Fushi 复习**：Fushi 复习能直接导入 Anki 的 `.apkg` 卡组，并用更准的 RWKV 排程（见下文[复习算法](#复习算法推荐-rwkv)）。Anki 没有 RWKV，只内置了 FSRS；而且 **Anki 的默认算法仍是 SM-2**（三十多年前的固定公式），如果继续用 Anki，请务必在卡组设置里**手动开启 FSRS**。
+**现在更推荐用 Fushi 复习**：Fushi 复习能直接导入 Anki 的 `.apkg` 卡组，并用更准的 RWKV 排程（见下文[复习算法](#复习算法推荐-rwkv)）。官方 Anki 只内置了 FSRS，而且 **默认算法仍是 SM-2**（三十多年前的固定公式），如果继续用 Anki，请务必在卡组设置里**手动开启 FSRS**。
+
+想在 Anki 里用 RWKV，可以试非官方分支 [JSchoreels/anki](https://github.com/JSchoreels/anki)：它在 Anki 桌面版里加入了 RWKV 排程（RWKV-Instant / RWKV-Curve 两种模式）和 FSRS-7，详见它的 [RWKV FAQ](https://github.com/JSchoreels/anki/blob/main/RWKV_FAQ.md)。注意它**不是官方版本、仍属实验性**，而且只有桌面端：同步到手机后，AnkiDroid / AnkiMobile 仍按 FSRS-6 排程。
+
+Fushi 和 Anki 也可以一起用：在 Fushi 里查词制卡，把卡片发到 Anki 复习（电脑经 AnkiConnect，安卓用 AnkiDroid，iPhone 用 AnkiMobile，内置 Lapis 模板一键建牌组）。
 
 ### 复习算法：推荐 RWKV
 
@@ -67,7 +71,7 @@ description: 只推荐四个：Fushi、Hoshi Reader、Anki、物书堂辞书，�
 
 | 算法 | AUC（越高越准） |
 | --- | --- |
-| **RWKV**（Fushi 复习默认） | 0.845 |
+| **RWKV**（Fushi 复习默认；Anki 需用非官方分支） | 0.845 |
 | FSRS-7（按本人数据优化） | 0.748 |
 | FSRS-6（Anki 内置，需手动开启） | 0.683 |
 | SM-2（Anki 默认） | 0.561 |
