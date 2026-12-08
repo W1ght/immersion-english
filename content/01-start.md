@@ -14,8 +14,16 @@ description: 这份指南的目标、适用人群，以及作为理论基础的 
 
 本指南以 **Refold 方法**作为理论指导。Refold 方法适用于任意一门第二语言。
 
-- 如果你不了解 Refold 方法，请先阅读 [Refold Roadmap](https://refold.la/roadmap)
-- 如果你不认可 Refold 方法（可理解输入为主、先输入后输出、用 SRS 辅助积累），请关闭此页面。
+如果你不了解 Refold 方法，请先读 **Refold 路线图（必看）**。英文原版见 [refold.la/roadmap](https://refold.la/roadmap)，中文翻译版由 [Thoughts Memo](https://www.zhihu.com/people/L.M.Sherlock) 翻译：
+
+| 版本 | 中文翻译版 |
+| --- | --- |
+| 简略版 | [译者博客](https://l-m-sherlock.github.io/ZhiHuArchive/585666622.html) · [知乎](https://zhuanlan.zhihu.com/p/585666622) |
+| 详细版 | [译者博客](https://l-m-sherlock.github.io/ZhiHuArchive/671671625.html) · [知乎](https://zhuanlan.zhihu.com/p/671671625) |
+
+译者博客打不开的话就看知乎版。
+
+如果你不认可 Refold 方法（可理解输入为主、先输入后输出、用 SRS 辅助积累），请关闭此页面。
 
 核心思路只有几句话：
 
