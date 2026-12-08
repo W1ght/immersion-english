@@ -19,41 +19,38 @@
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
-<header class="topbar">
-  <a class="brand" href="index.html">{{site_name}}<span class="brand-dot">.</span></a>
-  <nav class="nav-pill" aria-label="主导航">{{nav}}</nav>
-  <div class="top-actions">
-    <button class="icon-btn" type="button" data-open-search aria-label="搜索">{{icon:search}}</button>
-    <div class="theme-menu">
-      <button class="icon-btn" type="button" id="theme-btn" aria-haspopup="menu" aria-expanded="false" aria-label="切换主题">{{icon:contrast}}{{icon:light_mode_btn}}{{icon:dark_mode_btn}}</button>
-      <div class="menu" role="menu" id="theme-list" hidden>
-        <button role="menuitemradio" data-mode="light">{{icon:light_mode}}<span>浅色</span>{{icon:check}}</button>
-        <button role="menuitemradio" data-mode="dark">{{icon:dark_mode}}<span>深色</span>{{icon:check}}</button>
-        <button role="menuitemradio" data-mode="system"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.31L23.31 12 20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69zM12 18V6c3.31 0 6 2.69 6 6s-2.69 6-6 6z"/></svg><span>跟随系统</span>{{icon:check}}</button>
+
+<div class="layout">
+  <aside class="drawer" id="drawer" aria-label="目录">
+    <div class="drawer-head">
+      <a class="brand" href="#main">{{site_name}}<span class="brand-dot">.</span></a>
+      <p class="brand-sub">英语沉浸学习指南</p>
+    </div>
+    <button class="search-field" type="button" data-open-search>
+      {{icon:search}}<span>搜索</span><kbd>/</kbd>
+    </button>
+    <nav class="drawer-nav" id="drawer-nav">{{sidebar}}</nav>
+    <div class="drawer-foot">
+      <div class="segmented" role="radiogroup" aria-label="主题">
+        <button type="button" role="radio" data-mode="light" aria-label="浅色">{{icon:light_mode}}</button>
+        <button type="button" role="radio" data-mode="dark" aria-label="深色">{{icon:dark_mode}}</button>
+        <button type="button" role="radio" data-mode="system" aria-label="跟随系统">{{icon:contrast}}</button>
       </div>
+      <a class="gh-link" href="{{repo}}" target="_blank" rel="noopener">{{icon:github}}<span>GitHub</span></a>
     </div>
-    <a class="gh-link" href="{{repo}}" target="_blank" rel="noopener">{{icon:github}}<span>GitHub</span>{{icon:north_east}}</a>
-  </div>
-</header>
+  </aside>
 
-<main id="main" class="container">
-{{body}}
-</main>
+  <main id="main" class="content">
+{{chapters}}
+    <footer class="footer">
+      <span>以 Refold 方法为理论基础 · 参照《日语沉浸学习指南》结构改写</span>
+      <span>© {{year}} Immersion English</span>
+    </footer>
+  </main>
+</div>
 
-<footer class="footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <a class="brand" href="index.html">{{site_name}}<span class="brand-dot">.</span></a>
-      <p>用你喜欢的内容学英语</p>
-    </div>
-    <nav class="footer-links">{{footer_links}}</nav>
-    <a class="footer-gh" href="{{repo}}" target="_blank" rel="noopener">GitHub {{icon:north_east}}</a>
-  </div>
-  <div class="container footer-bottom">
-    <span>以 Refold 方法为理论基础 · 参照《日语沉浸学习指南》结构改写</span>
-    <span>© {{year}} Immersion English</span>
-  </div>
-</footer>
+<div class="drawer-scrim" data-close-drawer></div>
+<button class="fab" type="button" id="drawer-btn" aria-controls="drawer" aria-expanded="false" aria-label="打开目录">{{icon:menu}}</button>
 
 <div class="search-dialog" id="search" hidden>
   <div class="search-scrim" data-close-search></div>

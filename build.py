@@ -31,14 +31,6 @@ SITE = {
     "url": "https://w1ght.github.io/immersion-english/",
 }
 
-# 顶部导航：(文字, 图标, 目标页 slug；None 表示首页)
-NAV = [
-    ("首页", "home", None),
-    ("新手路线", "school", "02-roadmap"),
-    ("语料", "article", "03-media"),
-    ("工具", "build", "07-tools"),
-    ("辞典", "translate", "08-dictionaries"),
-]
 
 # Material Symbols（Apache-2.0）的 SVG 路径，24x24
 ICONS = {
@@ -68,6 +60,10 @@ ICONS = {
 }
 
 
+
+ICONS["menu"] = "M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"
+
+
 def icon(name: str, cls: str = "icon") -> str:
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[name]}"/></svg>'
 
@@ -86,18 +82,15 @@ class Heading:
 
 
 @dataclass
-class Page:
+class Chapter:
     slug: str
     title: str
     icon: str
     description: str
     body_md: str
+    id: str = ""
     html: str = ""
     headings: list[Heading] = field(default_factory=list)
-
-    @property
-    def href(self) -> str:
-        return f"{self.slug}.html"
 
     @property
     def source(self) -> str:
@@ -118,250 +111,110 @@ def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
 md = MarkdownIt("commonmark", {"html": True}).enable(["table", "strikethrough"])
 
 
-def render(page: Page) -> None:
-    tokens = md.parse(page.body_md)
-    seen: dict[str, int] = {}
+class IdRegistry:
+    """全页唯一的锚点 id。"""
+
+    def __init__(self) -> None:
+        self.seen: dict[str, int] = {}
+
+    def take(self, base: str) -> str:
+        n = self.seen.get(base, 0)
+        self.seen[base] = n + 1
+        return base if n == 0 else f"{base}-{n}"
+
+
+def render(ch: Chapter, ids: IdRegistry) -> None:
+    tokens = md.parse(ch.body_md)
     for i, tok in enumerate(tokens):
         if tok.type == "heading_open" and tok.tag in ("h2", "h3"):
             text = "".join(c.content for c in tokens[i + 1].children or [] if c.type in ("text", "code_inline"))
-            base = slugify(text)
-            n = seen.get(base, 0)
-            seen[base] = n + 1
-            hid = base if n == 0 else f"{base}-{n}"
+            hid = ids.take(slugify(text))
             tok.attrSet("id", hid)
-            page.headings.append(Heading(int(tok.tag[1]), text, hid))
+            ch.headings.append(Heading(int(tok.tag[1]), text, hid))
     out = md.renderer.render(tokens, md.options, {})
     out = out.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     out = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', out)
-    # 标题后加锚点链接
     out = re.sub(
         r'<(h[23]) id="([^"]+)">(.*?)</\1>',
         lambda m: f'<{m[1]} id="{m[2]}">{m[3]}<a class="anchor" href="#{m[2]}" aria-label="链接到此处">#</a></{m[1]}>',
         out,
     )
-    page.html = out
+    ch.html = out
 
 
 def plain(md_text: str) -> str:
-    t = re.sub(r"`([^`]*)`", r"\1", md_text)
+    t = re.sub(r"<[^>]+>", " ", md_text)
+    t = re.sub(r"`([^`]*)`", r"\1", t)
     t = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", t)
-    t = re.sub(r"<(https?://[^>]+)>", r"\1", t)
     t = re.sub(r"[*_>#|]+", " ", t)
     t = re.sub(r"-{3,}", " ", t)
     return re.sub(r"\s+", " ", t).strip()
 
 
-def search_entries(page: Page) -> list[dict]:
+def search_entries(ch: Chapter) -> list[dict]:
     entries = []
-    chunks = re.split(r"(?m)^(#{2,3} .*)$", page.body_md)
-    ids = iter(page.headings)
-    intro = plain(chunks[0])
-    entries.append({"t": page.title, "p": page.title, "u": page.href, "x": (page.description + " " + intro)[:400]})
+    chunks = re.split(r"(?m)^(#{2,3} .*)$", ch.body_md)
+    heads = iter(ch.headings)
+    entries.append({"t": ch.title, "p": ch.title, "u": f"#{ch.id}", "x": (ch.description + " " + plain(chunks[0]))[:400]})
     for k in range(1, len(chunks), 2):
-        h = next(ids)
-        entries.append({"t": h.text, "p": page.title, "u": f"{page.href}#{h.id}", "x": plain(chunks[k + 1])[:1200]})
+        h = next(heads)
+        entries.append({"t": h.text, "p": ch.title, "u": f"#{h.id}", "x": plain(chunks[k + 1])[:1200]})
     return entries
 
 
-def nav_html(active: str | None, pages_by_slug: dict[str, Page]) -> str:
-    items = []
-    for label, ic, slug in NAV:
-        href = "index.html" if slug is None else pages_by_slug[slug].href
-        on = " is-active" if slug == active else ""
-        cur = ' aria-current="page"' if slug == active else ""
-        items.append(f'<a class="nav-item{on}" href="{href}"{cur}>{icon(ic)}<span>{label}</span></a>')
-    return "".join(items)
-
-
-def shell(title: str, body: str, active: str | None, pages_by_slug: dict[str, Page], desc: str) -> str:
-    tpl = (THEME / "base.html").read_text(encoding="utf-8")
-    full_title = SITE["title"] if title == SITE["title"] else f"{title} - {SITE['title']}"
-    return (
-        tpl.replace("{{title}}", html.escape(full_title))
-        .replace("{{description}}", html.escape(desc))
-        .replace("{{site_name}}", SITE["name"])
-        .replace("{{nav}}", nav_html(active, pages_by_slug))
-        .replace("{{repo}}", SITE["repo"])
-        .replace("{{body}}", body)
-        .replace("{{year}}", str(date.today().year))
-        .replace("{{footer_links}}", footer_links(pages_by_slug))
-        .replace("{{icon:search}}", icon("search"))
-        .replace("{{icon:github}}", icon("github"))
-        .replace("{{icon:north_east}}", icon("north_east"))
-        .replace("{{icon:contrast}}", icon("contrast", "icon theme-icon theme-icon-system"))
-        .replace("{{icon:light_mode}}", icon("light_mode"))
-        .replace("{{icon:dark_mode}}", icon("dark_mode"))
-        .replace("{{icon:check}}", icon("check", "icon check"))
-        .replace("{{icon:light_mode_btn}}", icon("light_mode", "icon theme-icon theme-icon-light"))
-        .replace("{{icon:dark_mode_btn}}", icon("dark_mode", "icon theme-icon theme-icon-dark"))
-        .replace("{{icon:close}}", icon("close"))
-    )
-
-
-def footer_links(pages_by_slug: dict[str, Page]) -> str:
-    picks = ["01-start", "02-roadmap", "07-tools", "10-changelog"]
-    return "".join(f'<a href="{pages_by_slug[s].href}">{pages_by_slug[s].title}</a>' for s in picks)
-
-
-def index_body(pages: list[Page], pages_by_slug: dict[str, Page], changelog: Page) -> str:
-    chapters = [p for p in pages if p.slug != "10-changelog"]
-    latest = re.search(r"\|\s*(\d{4}/\d{1,2}/\d{1,2})\s*\|\s*([^|]+)\|", changelog.body_md)
-    latest_date, latest_text = (latest[1], latest[2].strip()) if latest else ("", "")
-
-    media = [
-        ("美剧 / 英剧", "04-video", "美剧--英剧--电影"), ("动画", "04-video", "动画--儿童剧"),
-        ("YouTube", "04-video", "youtube"), ("播客", "05-listening", "播客"),
-        ("小说", "06-reading", "小说"), ("有声书", "05-listening", "有声书"),
-        ("游戏", "06-reading", "游戏"), ("漫画", "06-reading", "漫画"),
-    ]
-    media_html = "".join(
-        f'<a class="chip" href="{pages_by_slug[s].href}#{a}">{label}</a>' for label, s, a in media
-    )
-
-    quick = [
-        ("02-roadmap", "从哪里开始", "我适合沉浸吗？从准备工具到开始沉浸，一步一步来。"),
-        ("03-media", "挑选语料", "影视、播客、小说、游戏怎么选，难度怎么判断。"),
-        ("07-tools", "配置工具", "Anki + Yomitan + 播放器，一键查词制卡。"),
-    ]
-    quick_html = "".join(
-        f'''<a class="quick-card" href="{pages_by_slug[s].href}">
-  <span class="quick-icon">{icon(pages_by_slug[s].icon)}</span>
-  <span class="quick-text"><strong>{t}</strong><span>{d}</span></span>
-  {icon("arrow_forward", "icon quick-arrow")}
-</a>''' for s, t, d in quick
-    )
-
-    cards = []
-    for n, p in enumerate(chapters, 1):
-        h2 = [h for h in p.headings if h.level == 2]
-        h3 = [h for h in p.headings if h.level == 3]
-        listed = h2 if len(h2) > 1 else (h3 if len(h3) > 1 else h2 + h3)
-        rows = "".join(
-            f'<a class="row" href="{p.href}#{h.id}"><span class="row-dot"></span><span class="row-text">{html.escape(h.text)}</span>{icon("arrow_forward", "icon row-arrow")}</a>'
-            for h in listed[:6]
+def sidebar_html(chapters: list[Chapter]) -> str:
+    groups = []
+    for n, ch in enumerate(chapters, 1):
+        secs = "".join(
+            f'<a class="nav-sec lvl{h.level}" href="#{h.id}">{html.escape(h.text)}</a>' for h in ch.headings
         )
-        cards.append(f'''<section class="chapter-card">
-  <a class="chapter-head" href="{p.href}">
-    <span class="chapter-no">{n:02d}</span>
-    <span class="chapter-icon">{icon(p.icon)}</span>
-    <span class="chapter-title">{p.title}</span>
-  </a>
-  <p class="chapter-desc">{html.escape(p.description)}</p>
-  <div class="rows">{rows}</div>
-</section>''')
+        groups.append(f'''<div class="nav-group" data-chapter="{ch.id}">
+  <a class="nav-chapter" href="#{ch.id}"><span class="nav-icon">{icon(ch.icon)}</span><span class="nav-title">{ch.title}</span><span class="nav-no">{n:02d}</span></a>
+  <div class="nav-secs"><div class="nav-secs-inner">{secs}</div></div>
+</div>''')
+    return "".join(groups)
 
-    return f'''
-<section class="hero-grid">
-  <div class="hero">
-    <p class="eyebrow"><span class="dot"></span>Refold 方法 · 可理解输入</p>
-    <h1 class="display">把英语，<br>过成日常。</h1>
-    <p class="hero-lead">不再背单词书、刷题。用你本来就喜欢的美剧、播客、小说和游戏，大量可理解输入，再配合 Anki 记住遇到的生词。</p>
-    <div class="hero-actions">
-      <a class="btn btn-filled" href="{pages_by_slug["01-start"].href}">{icon("book")}开始阅读</a>
-      <a class="btn btn-tonal" href="{pages_by_slug["02-roadmap"].href}">新手路线</a>
+
+def chapter_html(ch: Chapter, n: int) -> str:
+    return f'''<section class="chapter" id="{ch.id}" aria-labelledby="{ch.id}-title">
+  <header class="chapter-hero">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>第 {n:02d} 章</p>
+      <h1 class="chapter-title" id="{ch.id}-title">{ch.title}</h1>
+      <p class="chapter-desc">{html.escape(ch.description)}</p>
     </div>
-    <p class="hero-meta"><span>{len(chapters)} 个章节</span><span>/</span><span>开源免费</span><span>/</span><span>随缘更新</span></p>
+    <span class="chapter-hero-icon">{icon(ch.icon)}</span>
+  </header>
+  <div class="prose">
+    {ch.html}
   </div>
-  <aside class="hero-side">
-    <p class="side-eyebrow">HELLO, ENGLISH</p>
-    <blockquote class="side-quote">找你喜欢的英文内容，每天看、每天听，遇到值得记的词就丢进 Anki，坚持一年。</blockquote>
-    <a class="side-foot" href="{changelog.href}">
-      <span><small>最近更新 · {latest_date}</small><strong>{html.escape(latest_text)}</strong></span>
-      <span class="fab-sm">{icon("north_east")}</span>
-    </a>
-  </aside>
-</section>
-
-<section class="media-strip">
-  <span class="strip-label">语料形式</span>
-  <div class="chips">{media_html}</div>
-</section>
-
-<section class="search-hero">
-  <button class="search-field" type="button" data-open-search>
-    {icon("search")}<span>搜索指南…</span><kbd>/</kbd>
-  </button>
-</section>
-
-<section class="quick-grid">{quick_html}</section>
-
-<div class="section-head"><h2>全部章节</h2><span>共 {len(chapters)} 章</span></div>
-<section class="chapter-grid">{"".join(cards)}</section>
-
-<a class="contrib" href="{SITE["repo"]}" target="_blank" rel="noopener">
-  <span class="contrib-icon">{icon("edit")}</span>
-  <span class="contrib-text"><strong>参与完善指南</strong><span>发现错误、失效链接，或者有想推荐的资源？欢迎在 GitHub 提交修改。</span></span>
-  <span class="contrib-cta">前往仓库{icon("north_east")}</span>
-</a>
-'''
-
-
-def page_body(page: Page, number: int | None, prev: Page | None, nxt: Page | None) -> str:
-    toc = "".join(
-        f'<a class="toc-link lvl{h.level}" href="#{h.id}">{html.escape(h.text)}</a>' for h in page.headings
-    )
-    no = f'<span class="page-no">{number:02d}</span>' if number else ""
-    nav = '<nav class="pager">'
-    if prev:
-        nav += f'<a class="pager-card" href="{prev.href}"><small>{icon("arrow_back")}上一章</small><strong>{prev.title}</strong></a>'
-    else:
-        nav += '<span></span>'
-    if nxt:
-        nav += f'<a class="pager-card next" href="{nxt.href}"><small>下一章{icon("arrow_forward")}</small><strong>{nxt.title}</strong></a>'
-    nav += "</nav>"
-    return f'''
-<header class="page-hero">
-  <div>
-    <p class="eyebrow"><span class="dot"></span>{no}英语沉浸学习指南</p>
-    <h1 class="page-title">{page.title}</h1>
-    <p class="page-desc">{html.escape(page.description)}</p>
-  </div>
-  <span class="page-hero-icon">{icon(page.icon)}</span>
-</header>
-<div class="doc-layout">
-  <aside class="toc" aria-label="本页目录">
-    <details class="toc-box" open>
-      <summary>{icon("toc")}本页目录</summary>
-      <nav class="toc-links">{toc}</nav>
-    </details>
-  </aside>
-  <article class="prose">
-    {page.html}
-    <a class="edit-link" href="{SITE["repo"]}/edit/main/{page.source}" target="_blank" rel="noopener">{icon("edit")}在 GitHub 上编辑此页</a>
-    {nav}
-  </article>
-</div>
-'''
+  <a class="edit-link" href="{SITE["repo"]}/edit/main/{ch.source}" target="_blank" rel="noopener">{icon("edit")}在 GitHub 上编辑本章</a>
+</section>'''
 
 
 def build() -> None:
-    pages: list[Page] = []
+    chapters: list[Chapter] = []
     for f in sorted(CONTENT.glob("*.md")):
         meta, body = parse_front_matter(f.read_text(encoding="utf-8"))
-        pages.append(Page(f.stem, meta["title"], meta.get("icon", "article"), meta.get("description", ""), body))
-    for p in pages:
-        render(p)
-    by_slug = {p.slug: p for p in pages}
+        chapters.append(Chapter(f.stem, meta["title"], meta.get("icon", "article"), meta.get("description", ""), body))
 
-    # 跨页锚点：#id 在本页找不到时，改写到所在页面
-    owner = {}
-    for p in pages:
-        for h in p.headings:
-            owner.setdefault(h.id, p)
+    ids = IdRegistry()
+    for ch in chapters:  # 章节 id 先占位，小节同名时自动加后缀
+        ch.id = ids.take(slugify(ch.title))
+    for ch in chapters:
+        render(ch, ids)
+
+    known = set(ids.seen) | {h.id for ch in chapters for h in ch.headings}
     missing = []
-    for p in pages:
-        local = {h.id for h in p.headings}
+    for ch in chapters:
 
-        def fix(m: re.Match, p=p, local=local) -> str:
+        def fix(m: re.Match, ch=ch) -> str:
             aid = unquote(m[1])
-            if aid in local:
-                return f'href="#{aid}"'
-            if aid in owner:
-                return f'href="{owner[aid].href}#{aid}"'
-            missing.append(f"{p.slug}: #{aid}")
-            return m[0]
+            if aid not in known:
+                missing.append(f"{ch.slug}: #{aid}")
+            return f'href="#{aid}"'
 
-        p.html = re.sub(r'href="#([^"]+)"', fix, p.html)
+        ch.html = re.sub(r'href="#([^"]+)"', fix, ch.html)
     if missing:
         sys.exit("找不到这些锚点：\n  " + "\n  ".join(missing))
 
@@ -370,30 +223,36 @@ def build() -> None:
     (OUT / "assets").mkdir(parents=True)
     for f in ("palette.css", "style.css", "app.js"):
         shutil.copy(THEME / f, OUT / "assets" / f)
-    (OUT / ".nojekyll").write_text("")
 
-    chapters = [p for p in pages if p.slug != "10-changelog"]
-    changelog = by_slug["10-changelog"]
-    (OUT / "index.html").write_text(
-        shell(SITE["title"], index_body(pages, by_slug, changelog), None, by_slug, SITE["description"]),
-        encoding="utf-8",
+    tpl = (THEME / "base.html").read_text(encoding="utf-8")
+    page = (
+        tpl.replace("{{title}}", html.escape(SITE["title"]))
+        .replace("{{description}}", html.escape(SITE["description"]))
+        .replace("{{site_name}}", SITE["name"])
+        .replace("{{repo}}", SITE["repo"])
+        .replace("{{sidebar}}", sidebar_html(chapters))
+        .replace("{{chapters}}", "\n".join(chapter_html(ch, n) for n, ch in enumerate(chapters, 1)))
+        .replace("{{year}}", str(date.today().year))
     )
-    for p in pages:
-        if p in chapters:
-            i = chapters.index(p)
-            prev = chapters[i - 1] if i > 0 else None
-            nxt = chapters[i + 1] if i + 1 < len(chapters) else None
-            number = i + 1
-        else:
-            prev = nxt = None
-            number = None
-        (OUT / p.href).write_text(shell(p.title, page_body(p, number, prev, nxt), p.slug, by_slug, p.description), encoding="utf-8")
+    page = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: icon(m[1]), page)
+    (OUT / "index.html").write_text(page, encoding="utf-8")
 
-    index = [e for p in pages for e in search_entries(p)]
+    # 旧的分章节地址跳转到单页对应位置（保留 #小节）
+    for ch in chapters:
+        target = json.dumps(ch.id, ensure_ascii=False)
+        (OUT / f"{ch.slug}.html").write_text(
+            f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>{html.escape(ch.title)}</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="index.html#{ch.id}">
+<script>location.replace("index.html" + (location.hash || "#" + encodeURIComponent({target})));</script>
+</head><body><a href="index.html#{ch.id}">{html.escape(ch.title)}</a></body></html>''',
+            encoding="utf-8",
+        )
+
+    index = [e for ch in chapters for e in search_entries(ch)]
     (OUT / "assets" / "search-index.js").write_text(
         "window.SEARCH_INDEX=" + json.dumps(index, ensure_ascii=False) + ";", encoding="utf-8"
     )
-    print(f"built {len(pages) + 1} pages, {len(index)} search entries -> {OUT}")
+    print(f"built 1 page ({len(chapters)} chapters), {len(index)} search entries -> {OUT}")
 
 
 if __name__ == "__main__":
