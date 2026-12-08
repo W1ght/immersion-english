@@ -27,6 +27,7 @@ description: 通勤和做家务时的泛听素材，以及边听边读的玩法�
 - **[Libby](https://libbyapp.com)**：用图书馆卡免费借有声书
 - **[LibriVox](https://librivox.org)**：公版书的志愿者朗读，免费合法，但朗读质量参差不齐
 - **Spotify**：部分地区的会员包含一定时长的有声书
+- **[AudioBookBay](https://audiobookbay.lu/)**：盗版有声书站，英文有声书非常全，通过 BT 种子下载（需要 BT 客户端或离线下载）。域名偶尔会变，页面上的广告和假“下载”按钮不要点
 
 ### 推荐用法
 
