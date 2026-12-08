@@ -12,7 +12,7 @@ description: 这份指南的目标、适用人群，以及作为理论基础的 
 
 ### 理论指导
 
-本指南以 **Refold 方法**作为理论指导。Refold 方法适用于任意一门第二语言，最初的英文社区本身就有大量学英语的人。
+本指南以 **Refold 方法**作为理论指导。Refold 方法适用于任意一门第二语言。
 
 - 如果你不了解 Refold 方法，请先阅读 [Refold Roadmap](https://refold.la/roadmap)
 - 如果你不认可 Refold 方法（可理解输入为主、先输入后输出、用 SRS 辅助积累），请关闭此页面。

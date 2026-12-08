@@ -168,13 +168,14 @@ def sidebar_html(chapters: list[Chapter]) -> str:
     """树状目录：章 → 二级标题 → 三级标题，有子项的节点可以展开 / 折叠。"""
 
     def node(level: int, href: str, label: str, kids: str, lead: str = "") -> str:
+        start_open = bool(kids) and level == 1  # 章默认展开
         twisty = (
-            f'<button class="twisty" type="button" aria-expanded="false" aria-label="展开 / 折叠">{icon("chevron_right")}</button>'
+            f'<button class="twisty" type="button" aria-expanded="{"true" if start_open else "false"}" aria-label="展开 / 折叠">{icon("chevron_right")}</button>'
             if kids else '<span class="twisty-gap"></span>'
         )
         sub = f'<div class="kids"><div class="kids-inner">{kids}</div></div>' if kids else ""
         return (
-            f'<div class="node lvl{level}{" has-kids" if kids else ""}">'
+            f'<div class="node lvl{level}{" has-kids" if kids else ""}{" open" if start_open else ""}"{" data-pinned=\"1\"" if start_open else ""}>'
             f'<div class="row">{twisty}<a href="{href}">{lead}<span class="label">{label}</span></a></div>{sub}</div>'
         )
 
@@ -203,13 +204,8 @@ def sidebar_html(chapters: list[Chapter]) -> str:
 
 def chapter_html(ch: Chapter, n: int) -> str:
     return f'''<section class="chapter" id="{ch.id}" aria-labelledby="{ch.id}-title">
-  <header class="chapter-hero">
-    <div>
-      <p class="eyebrow"><span class="dot"></span>第 {n:02d} 章</p>
-      <h1 class="chapter-title" id="{ch.id}-title">{ch.title}</h1>
-      <p class="chapter-desc">{html.escape(ch.description)}</p>
-    </div>
-    <span class="chapter-hero-icon">{icon(ch.icon)}</span>
+  <header class="chapter-head">
+    <h1 class="chapter-title" id="{ch.id}-title">{ch.title}</h1>
   </header>
   <div class="prose">
     {ch.html}
