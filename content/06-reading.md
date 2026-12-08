@@ -4,16 +4,26 @@ icon: book
 description: 小说、分级读物、游戏和漫画的来源、难度与工具。
 ---
 
-## 小说
+## 去哪儿找书
 
-### 源
+### 正版
+
+- **[Amazon](https://www.amazon.com)（Kindle 商店）**：入正最方便的途径，常有特价；英文漫画也在这里（原 [ComiXology](https://www.comixology.com) 已并入 Kindle）
+- **[Libby（OverDrive）](https://libbyapp.com)**：用图书馆卡免费借电子书和有声书（需对应地区的图书馆卡）
+- **[VIZ Media](https://www.viz.com)**：日漫官方英文版
+
+### 免费合法
+
+- **[Project Gutenberg](https://www.gutenberg.org)**：公版书，量最大
+- **[Standard Ebooks](https://standardebooks.org)**：同样是公版书，排版精良
+
+### 盗版
 
 - **安娜的档案（Anna's Archive）**：收录了 Z-Library、Library Genesis 等多个书库的数据，教材、小说基本都有，免注册就能下载。官方地址：[annas-archive.pk](https://annas-archive.pk) · [annas-archive.gd](https://annas-archive.gd) · [annas-archive.gl](https://annas-archive.gl)
 - **Z-Library**：最大的电子图书馆之一，免费用户每天有下载额度。域名经常更换，请以官方社交账号公布的地址为准，参见 [Wikipedia](https://en.wikipedia.org/wiki/Z-Library)
 - **注意**：这两个站都有大量假冒的钓鱼站（例如曾泄露近千万用户数据的 Z-Lib.is），**不要在来路不明的镜像站输入账号密码或付款**
-- **[Project Gutenberg](https://www.gutenberg.org) / [Standard Ebooks](https://standardebooks.org)**：公版书，免费合法，后者排版精良
-- **[Amazon](https://www.amazon.com)（Kindle 商店）**：入正永远是最方便的途径，常有特价
-- **[Libby（OverDrive）](https://libbyapp.com)**：用海外图书馆卡免费借电子书和有声书（需对应地区的图书馆卡）
+
+## 小说
 
 ### 分级读物（强烈推荐）
 
@@ -37,7 +47,7 @@ description: 小说、分级读物、游戏和漫画的来源、难度与工具�
 - 读你**看过中文版或电影**的书，可理解度会高很多
 - 不要每个生词都查，**能猜出大意就往下读**，只对反复出现或你真想记住的词制卡
 
-### 工具
+### 阅读工具
 
 - [Hoshi Reader Android](https://github.com/HuangAntimony/Hoshi-Reader-Android)：专门读 EPUB，支持英语查词、Anki 制卡、有声书同步和墨水屏模式，读小说首选
 - [Fushi](https://fushi.moe/zh-cn/)：全平台，EPUB / PDF / TXT 都能读，点词查词、一键制卡
@@ -52,7 +62,7 @@ description: 小说、分级读物、游戏和漫画的来源、难度与工具�
 - 轻松向：《星露谷物语》、《动物森友会》（英文版）、《传说之下》（Undertale）
 - 文字冒险 / 视觉小说：《逆转裁判》英文版、《命运石之门》英文版、《心跳文学部》
 
-### 工具
+### 怎么玩
 
 - 把游戏语言设为英文，**字幕全开**
 - Windows 上可以用 [Fushi](https://fushi.moe/zh-cn/) 的文本 Hook 抓取台词，Hook 不了的游戏可以切到 OCR 模式识别画面文字，然后点词查词、制卡
@@ -62,4 +72,4 @@ description: 小说、分级读物、游戏和漫画的来源、难度与工具�
 - 美漫（漫威、DC）用词偏难，俚语多
 - 日漫的**英文官方翻译版**对话简单、句子短，适合入门（[VIZ Media](https://www.viz.com)、Kodansha 等出版）
 - 图像小说（Graphic Novel）如 *Persepolis*、*Maus* 适合中级
-- Kindle / [ComiXology](https://www.comixology.com) 有大量正版英文漫画
+- 获取渠道见上文[去哪儿找书](#去哪儿找书)

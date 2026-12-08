@@ -4,11 +4,9 @@ icon: movie
 description: 美剧、英剧、动画和 YouTube：最适合起步的沉浸方式。
 ---
 
-## 美剧 / 英剧 / 电影
+## 去哪儿看
 
-### 源
-
-**正版流媒体**
+### 正版流媒体
 
 | 平台 | 推荐度 | 优点 | 缺点 |
 | --- | --- | --- | --- |
@@ -17,16 +15,26 @@ description: 美剧、英剧、动画和 YouTube：最适合起步的沉浸方�
 | [Max (HBO)](https://www.hbomax.com) | ⭐⭐⭐⭐ | 高质量剧集多 | 部分地区无法使用 |
 | [Amazon Prime Video](https://www.primevideo.com) | ⭐⭐⭐ | 片源多，价格低 | 界面和字幕体验一般 |
 | [Apple TV+](https://tv.apple.com) | ⭐⭐⭐ | 原创剧质量高，字幕好 | 片源少 |
-| [BBC iPlayer](https://www.bbc.co.uk/iplayer) | ⭐⭐⭐ | 英音语料首选，大部分免费 | 需英国网络 |
 
 - **[JustWatch](https://www.justwatch.com)**：查想看的片在哪个流媒体上有
 
-### 字幕获取
+### 免费正版
+
+- **[YouTube](https://www.youtube.com)**：海量免费内容，见下文 [YouTube](#youtube)
+- **[BBC iPlayer](https://www.bbc.co.uk/iplayer)**：英音语料首选，大部分免费，但需要英国网络
+- **[Tubi](https://tubitv.com)**：带广告的免费电影和剧集，有英文字幕，部分地区可用
+
+### 盗版
+
+BT 站和在线盗版站很多，域名经常变、广告和恶意弹窗也多，这里不列具体站点。用的话装好广告拦截，**不要下载运行任何 .exe**。
+
+### 字幕
 
 - [OpenSubtitles](https://www.opensubtitles.org)、[Addic7ed](https://www.addic7ed.com)（美剧字幕更新快）
 - 尽量选 **SDH / CC 字幕**（包含音效描述，和台词对得更准）
+- 视频和字幕放到一起，用 [Fushi](https://fushi.moe/zh-cn/) 打开就能点字幕查词、一键制卡
 
-### 难度建议
+## 美剧 / 英剧 / 电影
 
 | 难度 | 例子 | 说明 |
 | --- | --- | --- |
