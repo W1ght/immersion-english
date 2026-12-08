@@ -8,9 +8,11 @@ description: 小说、分级读物、游戏和漫画的来源、难度与工具�
 
 ### 源
 
-- **Z-Library / 安娜的档案**：最大的电子图书馆，教材、小说基本都有。注意有大量假冒钓鱼站，**不要在来路不明的镜像站输入账号密码**
+- **安娜的档案（Anna's Archive）**：收录了 Z-Library、Library Genesis 等多个书库的数据，教材、小说基本都有，免注册就能下载。官方地址：[annas-archive.pk](https://annas-archive.pk) · [annas-archive.gd](https://annas-archive.gd) · [annas-archive.gl](https://annas-archive.gl)
+- **Z-Library**：最大的电子图书馆之一，免费用户每天有下载额度。域名经常更换，请以官方社交账号公布的地址为准，参见 [Wikipedia](https://en.wikipedia.org/wiki/Z-Library)
+- **注意**：这两个站都有大量假冒的钓鱼站（例如曾泄露近千万用户数据的 Z-Lib.is），**不要在来路不明的镜像站输入账号密码或付款**
 - **[Project Gutenberg](https://www.gutenberg.org) / [Standard Ebooks](https://standardebooks.org)**：公版书，免费合法，后者排版精良
-- **Amazon（美亚 / 中亚 Kindle 商店）**：入正永远是最方便的途径，常有特价
+- **[Amazon](https://www.amazon.com)（Kindle 商店）**：入正永远是最方便的途径，常有特价
 - **[Libby（OverDrive）](https://libbyapp.com)**：用海外图书馆卡免费借电子书和有声书（需对应地区的图书馆卡）
 
 ### 分级读物（强烈推荐）

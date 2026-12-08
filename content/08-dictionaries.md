@@ -58,9 +58,9 @@ description: 正版辞典（物书堂与官方在线辞典）、盗版辞典资�
 
 ## 盗版辞典
 
-> 链接待补充。
+- [FreeMdict 论坛](https://forum.freemdict.com)：中文圈最大的 MDX 辞典论坛，牛津、朗文、柯林斯、韦氏等主流英语辞典都有网友精制的 MDX 版本，还有大量英汉双解辞典
 
-这里收集的 MDX 格式辞典，可以直接导入 [Fushi](https://fushi.moe/zh-cn/) 使用。
+下载到的 MDX 辞典可以直接导入 [Fushi](https://fushi.moe/zh-cn/) 使用。
 
 ## 语料查询
 
