@@ -62,6 +62,7 @@ ICONS = {
 
 
 
+ICONS["chevron_right"] = "M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
 ICONS["menu"] = "M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"
 
 
@@ -164,16 +165,40 @@ def search_entries(ch: Chapter) -> list[dict]:
 
 
 def sidebar_html(chapters: list[Chapter]) -> str:
-    groups = []
-    for n, ch in enumerate(chapters, 1):
-        secs = "".join(
-            f'<a class="nav-sec lvl{h.level}" href="#{h.id}">{html.escape(h.text)}</a>' for h in ch.headings
+    """树状目录：章 → 二级标题 → 三级标题，有子项的节点可以展开 / 折叠。"""
+
+    def node(level: int, href: str, label: str, kids: str, lead: str = "") -> str:
+        twisty = (
+            f'<button class="twisty" type="button" aria-expanded="false" aria-label="展开 / 折叠">{icon("chevron_right")}</button>'
+            if kids else '<span class="twisty-gap"></span>'
         )
-        groups.append(f'''<div class="nav-group" data-chapter="{ch.id}">
-  <a class="nav-chapter" href="#{ch.id}"><span class="nav-icon">{icon(ch.icon)}</span><span class="nav-title">{ch.title}</span><span class="nav-no">{n:02d}</span></a>
-  <div class="nav-secs"><div class="nav-secs-inner">{secs}</div></div>
-</div>''')
-    return "".join(groups)
+        sub = f'<div class="kids"><div class="kids-inner">{kids}</div></div>' if kids else ""
+        return (
+            f'<div class="node lvl{level}{" has-kids" if kids else ""}">'
+            f'<div class="row">{twisty}<a href="{href}">{lead}<span class="label">{label}</span></a></div>{sub}</div>'
+        )
+
+    out = []
+    for ch in chapters:
+        h2_nodes = []
+        h3_buf: list[str] = []
+        cur: Heading | None = None
+
+        def flush() -> None:
+            if cur is not None:
+                h2_nodes.append(node(2, f"#{cur.id}", html.escape(cur.text), "".join(h3_buf)))
+
+        for h in ch.headings:
+            if h.level == 2:
+                flush()
+                cur, h3_buf = h, []
+            elif cur is not None:
+                h3_buf.append(node(3, f"#{h.id}", html.escape(h.text), ""))
+            else:  # 章节里没有二级标题时，三级标题直接挂在章下面
+                h2_nodes.append(node(3, f"#{h.id}", html.escape(h.text), ""))
+        flush()
+        out.append(node(1, f"#{ch.id}", ch.title, "".join(h2_nodes), f'<span class="nav-icon">{icon(ch.icon)}</span>'))
+    return f'<div class="tree">{"".join(out)}</div>'
 
 
 def chapter_html(ch: Chapter, n: int) -> str:

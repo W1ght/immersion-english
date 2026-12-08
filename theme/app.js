@@ -53,12 +53,33 @@
     if (e.target.closest("a") && innerWidth < 1000) setDrawer(false);
   });
 
-  /* ---------- 侧边栏跟随滚动 ---------- */
+  /* ---------- 树状目录：展开 / 折叠 + 跟随滚动 ---------- */
   var nav = document.getElementById("drawer-nav");
-  var groups = Array.prototype.slice.call(nav.querySelectorAll(".nav-group"));
-  var links = Array.prototype.slice.call(nav.querySelectorAll("a[href^='#']"));
+  function setOpen(node, open) {
+    node.classList.toggle("open", open);
+    var t = node.querySelector(":scope > .row > .twisty");
+    if (t) t.setAttribute("aria-expanded", String(open));
+  }
+  // 手动展开的节点记为“固定”，滚动离开时不会被自动收起
+  nav.addEventListener("click", function (e) {
+    var t = e.target.closest(".twisty");
+    if (!t) return;
+    var node = t.closest(".node");
+    var open = !node.classList.contains("open");
+    setOpen(node, open);
+    node.dataset.pinned = open ? "1" : "";
+    if (!open) autoOpened.delete(node);
+  });
+
+  var links = Array.prototype.slice.call(nav.querySelectorAll(".row > a"));
   var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+  var autoOpened = new Set();
   var current = -1;
+  function ancestors(el) {
+    var out = [], n = el.closest(".node");
+    while (n) { out.push(n); n = n.parentElement.closest(".node"); }
+    return out;
+  }
   function updateNav() {
     var line = 32, active = 0;
     for (var i = 0; i < targets.length; i++) {
@@ -67,21 +88,26 @@
     if (active === current) return;
     current = active;
     var link = links[active];
-    var group = link.closest(".nav-group");
-    links.forEach(function (a, i) { a.classList.toggle("is-active", i === active && a.classList.contains("nav-sec")); });
-    groups.forEach(function (g) {
-      var on = g === group;
-      g.classList.toggle("is-open", on);
-      g.querySelector(".nav-chapter").classList.toggle("is-active", on);
+    var path = ancestors(link);
+    nav.querySelectorAll(".row.is-active").forEach(function (r) { r.classList.remove("is-active"); });
+    nav.querySelectorAll(".node.in-path").forEach(function (n) { n.classList.remove("in-path"); });
+    link.parentElement.classList.add("is-active");
+    path.forEach(function (n) { n.classList.add("in-path"); });
+    // 展开当前位置的上级，收起之前自动展开、现在已离开的节点
+    var keep = new Set(path.slice(1));
+    autoOpened.forEach(function (n) {
+      if (!keep.has(n) && !n.dataset.pinned) { setOpen(n, false); autoOpened.delete(n); }
+    });
+    keep.forEach(function (n) {
+      if (!n.classList.contains("open")) { setOpen(n, true); autoOpened.add(n); }
     });
     // 让当前项保持在侧边栏可视范围内
     setTimeout(function () {
-      var el = link.classList.contains("nav-sec") ? link : group.querySelector(".nav-chapter");
-      var r = el.getBoundingClientRect(), nr = nav.getBoundingClientRect();
-      if (r.top < nr.top + 40 || r.bottom > nr.bottom - 40) {
+      var r = link.getBoundingClientRect(), nr = nav.getBoundingClientRect();
+      if (r.top < nr.top + 32 || r.bottom > nr.bottom - 32) {
         nav.scrollTo({ top: nav.scrollTop + (r.top - nr.top) - nr.height / 3, behavior: "smooth" });
       }
-    }, 360);
+    }, 380);
   }
   addEventListener("scroll", updateNav, { passive: true });
   updateNav();
