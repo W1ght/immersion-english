@@ -6,24 +6,29 @@ description: 只推荐四个：Fushi、Hoshi Reader、Anki、物书堂辞书，�
 
 ## 推荐工具
 
-工具不在多，**查词 + 制卡 + 复习**这条流水线顺手就够了。本指南只推荐下面四个：
+工具不在多，**查词 + 制卡 + 复习**这条流水线顺手就够了。本指南只推荐下面四个，其中 **Fushi 一个就能包办全部**，其余按需选用：
 
 | 工具 | 平台 | 用来做什么 |
 | --- | --- | --- |
-| [Fushi](https://fushi.moe/zh-cn/) | Windows / macOS / Linux / Android / iOS | 看视频、读书、听有声书、玩游戏时点词查词、一键制卡，内置复习 |
+| [Fushi](https://fushi.moe/zh-cn/) | Windows / macOS / Linux / Android / iOS | **一站式**：找资源、下载、看视频 / 读书 / 漫画 / 听歌 / 玩游戏、点词查词、一键制卡、背卡复习（RWKV） |
 | [Hoshi Reader](https://github.com/HuangAntimony/Hoshi-Reader-Android) | Android（iOS / 桌面另有版本） | 专注读 EPUB 小说，查词制卡、有声书同步、墨水屏模式 |
-| [Anki](https://apps.ankiweb.net) | 全平台 | 间隔重复复习，背现成卡组 |
+| [Anki](https://apps.ankiweb.net) | 全平台 | 经典间隔重复软件；已经在用的可以继续用 |
 | [物书堂 辞書](https://www.monokakido.jp/ja/dictionaries/app/) | iOS / macOS | 正版辞典，排版和查词体验最好 |
 
 ### Fushi
 
-[Fushi](https://fushi.moe/zh-cn/) 是一款免费开源的沉浸式语言学习应用，支持 Windows、macOS、Linux、Android、iOS。它把“看内容 → 查词 → 制卡 → 复习”整合在一个 App 里：
+[Fushi](https://fushi.moe/zh-cn/) 是一款免费开源（GPLv3）的**一站式（All in One）**沉浸学习应用，支持 Windows、macOS、Linux、Android、iOS，所有功能免费、没有内购。从**找资源**到**背卡复习**，整条流水线都在一个 App 里，不用另装播放器、阅读器或 Anki：
 
-- **视频**：打开本地视频或 Jellyfin / Emby / Plex 媒体库，点字幕里的单词就能查词；支持外挂和内封字幕，可以逐句跳转、重复本句，也能开副字幕做双语过渡
-- **阅读**：导入 EPUB / PDF / TXT，点正文查词；配上有声书音频和字幕，可以逐句高亮跟读
-- **游戏**：Windows 上可以用文本 Hook 或 OCR 把游戏台词接进来查词
-- **制卡与复习**：点加号生成带原句、截图和原声的卡片，默认进内置的 Fushi 复习（RWKV 或 FSRS-7 排程），也可以改发到 Anki
-- **辞典**：可以直接导入 Yomitan 格式和 MDX 格式的辞典
+- **找资源、下载**：应用内搜索，添加自己的 BT 站 / Torznab 索引器后可以整季下载、订阅自动追更、自动入库；也能连 Jellyfin / Emby / Plex，或装 Mihon / Aniyomi 扩展在线看视频和漫画（iOS 版按 App Store 规定不含在线源和下载）
+- **视频**：点字幕里的单词就能查词，外挂和内封字幕都支持，可以逐句跳转、重复本句、开副字幕做双语过渡；没有字幕时可以用设备端语音识别生成字幕
+- **阅读**：导入 EPUB / PDF / TXT，点正文查词；配上有声书音频，朗读逐句高亮跟随
+- **漫画**：内置 OCR，点对话框里的字就能查词
+- **音乐**：歌词里的词也能点查、制卡
+- **游戏**：Windows 上用文本 Hook 或 OCR 把台词接进来查词
+- **辞典**：直接导入 Yomitan 和 MDX / MDD 格式，同时显示多本辞典的释义
+- **一键制卡**：点加号生成带原句、截图 / 动图和原声的卡片
+- **背卡复习**：内置 Fushi 复习，五个平台都有，默认用最新的 **RWKV** 神经网络排程（比 FSRS 更准，见[复习算法](#复习算法推荐-rwkv)），也可以改用 FSRS-7；能导入 Anki 卡组（`.apkg` / `.colpkg`）和 CSV，复习库可以多设备同步。习惯 Anki 的也能把卡发到 Anki
+- **多设备互联**：手机、平板、电脑之间同步阅读和观看进度
 
 **学英语要注意**：Fushi 的新手引导和推荐辞典包是按日语准备的。能查哪种语言取决于你导入的辞典，学英语需要自己导入英语辞典：
 
@@ -34,7 +39,7 @@ description: 只推荐四个：Fushi、Hoshi Reader、Anki、物书堂辞书，�
 
 ### Hoshi Reader
 
-如果你主要读小说，Hoshi Reader 比 Fushi 更简洁。
+如果你只读小说、想要一个更轻量的阅读器，可以用 Hoshi Reader。
 
 [Hoshi Reader Android](https://github.com/HuangAntimony/Hoshi-Reader-Android) 是一款 EPUB 阅读器，**明确支持英语**（同时支持日语、中文、韩语）：
 
