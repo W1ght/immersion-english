@@ -34,10 +34,8 @@ SITE = {
 }
 
 # 单页之外的独立页面：pages/<slug>.md -> site/<slug>/index.html
-# edit: 「在 GitHub 上编辑」指向的源文件（内容从别的仓库同步过来时填那个仓库）
 SUBPAGES = {
     "yomitan": {
-        "edit": "https://github.com/W1ght/yomitan-guide/edit/main/README.md",
         "nav": "Yomitan 词典指南",
     },
 }
@@ -60,7 +58,6 @@ ICONS = {
     "arrow_forward": "M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z",
     "arrow_back": "M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z",
     "north_east": "M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5z",
-    "edit": "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
     "contrast": "M20 15.31L23.31 12 20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69zM12 18V6c3.31 0 6 2.69 6 6s-2.69 6-6 6z",
     "light_mode": "M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z",
     "dark_mode": "M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z",
@@ -103,7 +100,6 @@ class Chapter:
     id: str = ""
     html: str = ""
     headings: list[Heading] = field(default_factory=list)
-    edit_url: str = ""
 
 
 def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
@@ -241,16 +237,14 @@ def chapter_html(ch: Chapter, n: int) -> str:
   <div class="prose">
     {ch.html}
   </div>
-  <a class="edit-link" href="{ch.edit_url}" target="_blank" rel="noopener">{icon("edit")}在 GitHub 上编辑本章</a>
 </section>'''
 
 
-def load(files: list[Path], edit_url=None) -> list[Chapter]:
+def load(files: list[Path]) -> list[Chapter]:
     chapters = []
     for f in files:
         meta, body = parse_front_matter(f.read_text(encoding="utf-8"))
         ch = Chapter(f.stem, meta["title"], meta.get("icon", "article"), meta.get("description", ""), body)
-        ch.edit_url = edit_url or f"{SITE['repo']}/edit/main/{f.relative_to(ROOT).as_posix()}"
         chapters.append(ch)
     ids = IdRegistry()
     for ch in chapters:  # 章节 id 先占位，小节同名时自动加后缀
@@ -305,7 +299,7 @@ def write_page(out_dir: Path, base: str, title: str, chapters: list[Chapter], si
 
 def build() -> None:
     chapters = load(sorted(CONTENT.glob("*.md")))
-    subs = {slug: load([PAGES / f"{slug}.md"], cfg["edit"]) for slug, cfg in SUBPAGES.items()}
+    subs = {slug: load([PAGES / f"{slug}.md"]) for slug in SUBPAGES}
 
     if OUT.exists():
         shutil.rmtree(OUT)
