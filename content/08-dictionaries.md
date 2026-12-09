@@ -18,6 +18,8 @@ description: 正版辞典（物书堂与官方在线辞典）、盗版辞典资�
 | **剑桥（Cambridge）** | 在线版免费，有英汉版本，方便 |
 | **Britannica Dictionary（原韦氏学习词典）** | 美式英语，在线免费 |
 
+**现在最推荐的是 LDOCE5++**（朗文当代第 5 版增强版）：释义最好懂，英汉双解和纯英文两版都有现成的 Yomitan 包，能直接导入 Fushi / Hoshi Reader 查词制卡，下载见下文[「Yomitan 辞典」](#yomitan-辞典)。
+
 入门期可以用英汉双解过渡，能看懂英文释义之后就别再看中文了。
 
 ## 正版辞典
@@ -64,11 +66,12 @@ description: 正版辞典（物书堂与官方在线辞典）、盗版辞典资�
 
 ### MDX 辞典
 
-- [FreeMdict 论坛](https://forum.freemdict.com)：中文圈最大的 MDX 辞典论坛，牛津、朗文、柯林斯、韦氏等主流英语辞典都有网友精制的 MDX 版本，还有大量英汉双解辞典
+- [FreeMdict 论坛](https://forum.freemdict.com)：中文圈最大的 MDX 辞典论坛，牛津、朗文、柯林斯、韦氏等主流英语辞典都有网友精制的 MDX 版本，还有大量英汉双解辞典；首推的 LDOCE5++ V2.15 En-Cn 就出自这里
 
 ### Yomitan 辞典
 
 - [Yomitan 词典指南](yomitan/)：中文整理的 Yomitan 词典来源、适用场景和推荐组合，英语部分见[「英语」一节](yomitan/#英语)；内容同 GitHub 上的 [yomitan-guide](https://github.com/W1ght/yomitan-guide)，左侧目录搜索框下方也能随时进入
+- **[LDOCE5++ for Yomitan](https://github.com/zitons/LDOCE5pp-EnCn-for-Yomitan)（首选）**：朗文当代 5++ 的 Yomitan 转换，分英汉双解和纯英文两版，各有标准 / 紧凑排版，带音标、核心词等级、口语 / 书面频次标记，在 [Releases](https://github.com/zitons/LDOCE5pp-EnCn-for-Yomitan/releases/latest) 下载
 - [MarvNC/yomitan-dictionaries](https://github.com/MarvNC/yomitan-dictionaries)：最全的 Yomitan 词典目录（英文），[English-English 一节](https://github.com/MarvNC/yomitan-dictionaries#english-english)有牛津高阶、朗文、剑桥、麦克米伦等英英辞典
 - [English Yomitan 词典包](https://github.com/W1ght/english-yomitan)：本指南配套整理的开源英语词典，包括词频（综合 / 口语 / 书面 / 短语）、考试和 NGSL 分级、IPA 读音、ECDICT 英汉，以及去掉了噪声跳转的维基词典清理版，在 [Releases](https://github.com/W1ght/english-yomitan/releases/latest) 下载
 - [Wiktionary to Yomitan](https://yomidevs.github.io/wiktionary-to-yomitan/download/)：从维基词典转换的辞典，开源免费、本身是合法的，英英、英汉等方向都有，覆盖词形变化和词源
