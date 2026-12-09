@@ -4,7 +4,7 @@ icon: translate
 description: 正版辞典（物书堂与官方在线辞典）、盗版辞典资源，以及语料库查询。
 ---
 
-> **找 Yomitan 词典？** 日语、英语、韩语等常见 Yomitan 词典的来源、用途和推荐组合，整理在 **[Yomitan 词典指南](yomitan/)** 这个单独页面里；左侧目录搜索框下方也有入口。
+> **找 Yomitan 词典？** 日语、英语、韩语等常见 Yomitan 词典的来源、用途和推荐组合，整理在 **[Yomitan 词典指南](yomitan/)** 这个单独页面里（内容和 GitHub 上的 [yomitan-guide](https://github.com/W1ght/yomitan-guide) 同步）；左侧目录搜索框下方的绿色按钮随时能进。
 
 ## 怎么选辞典
 
@@ -68,7 +68,7 @@ description: 正版辞典（物书堂与官方在线辞典）、盗版辞典资�
 
 ### Yomitan 辞典
 
-- [Yomitan 词典指南](yomitan/)：中文整理的 Yomitan 词典来源、适用场景和推荐组合，英语部分见[「英语」一节](yomitan/#英语)；在左侧目录底部也能随时进入（[GitHub 版](https://github.com/W1ght/yomitan-guide)）
+- [Yomitan 词典指南](yomitan/)：中文整理的 Yomitan 词典来源、适用场景和推荐组合，英语部分见[「英语」一节](yomitan/#英语)；内容同 GitHub 上的 [yomitan-guide](https://github.com/W1ght/yomitan-guide)，左侧目录搜索框下方也能随时进入
 - [MarvNC/yomitan-dictionaries](https://github.com/MarvNC/yomitan-dictionaries)：最全的 Yomitan 词典目录（英文），[English-English 一节](https://github.com/MarvNC/yomitan-dictionaries#english-english)有牛津高阶、朗文、剑桥、麦克米伦等英英辞典
 - [English Yomitan 词典包](https://github.com/W1ght/english-yomitan)：本指南配套整理的开源英语词典，包括词频（综合 / 口语 / 书面 / 短语）、考试和 NGSL 分级、IPA 读音、ECDICT 英汉，以及去掉了噪声跳转的维基词典清理版，在 [Releases](https://github.com/W1ght/english-yomitan/releases/latest) 下载
 - [Wiktionary to Yomitan](https://yomidevs.github.io/wiktionary-to-yomitan/download/)：从维基词典转换的辞典，开源免费、本身是合法的，英英、英汉等方向都有，覆盖词形变化和词源
