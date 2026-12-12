@@ -69,7 +69,7 @@ description: 正版辞典（物书堂与官方在线辞典）、免费与第三�
 ### MDX 辞典
 
 - **[FreeMdict 论坛](https://forum.freemdict.com)**：中文圈最活跃的 MDX 辞典社区。牛津、朗文、柯林斯、韦氏等主流辞典几乎都有热心网友精排的 MDX 版本，英汉双解资源也极其丰富；前文首推的 `LDOCE5++ V2.15 En-Cn` 正是出自这里。补短语推荐以下几本：
-  - **[牛津短语动词词典 第 2 版（重构版）](https://forum.freemdict.com/t/topic/44856)**：英汉双解，排版重构得清爽易读，不需要 mdd
+  - **[牛津短语动词词典 第 2 版（重构版）](https://forum.freemdict.com/t/topic/44856)**：英汉双解，排版重构得清爽易读，不需要 mdd；用 Yomitan 的话装下文的 Yomitan 版
   - **[韦氏高阶英汉双解完美版（MALDPE）](https://forum.freemdict.com/t/topic/25795)**：韦氏学习词典的双解版，释义浅、偏美式；作者在欧路词典上测试，配置页等脚本功能在其他 App 可能不全
   - **[韦氏大学词典 第 11 版（Collegiate）](https://downloads.freemdict.com/Recommend/Collections/Merriam-Webster/)**：面向母语者，比学习型词典难，短语、习语覆盖好；另有带图片和发音的 Pic&Sound 版
 
@@ -79,6 +79,7 @@ description: 正版辞典（物书堂与官方在线辞典）、免费与第三�
 - **[LDOCE5++ for Yomitan](https://github.com/zitons/LDOCE5pp-EnCn-for-Yomitan)（首选）**：将朗文当代 5++ 精制为 Yomitan 格式，提供英汉双解与纯英文两个版本（均含标准 / 紧凑排版），完整保留音标、核心词等级以及口语 / 书面词频标记，在 [Releases](https://github.com/zitons/LDOCE5pp-EnCn-for-Yomitan/releases/latest) 直接下载
 - **[MarvNC/yomitan-dictionaries](https://github.com/MarvNC/yomitan-dictionaries)**：目前收录最全的英文 Yomitan 词典导航页，其中 [English-English 一节](https://github.com/MarvNC/yomitan-dictionaries#english-english)汇集了牛津高阶、朗文、剑桥、麦克米伦等主流英英辞典
 - **[English Yomitan 词典包](https://github.com/W1ght/english-yomitan)**：本指南配套整理的开源英语工具包，涵盖多维度词频（综合 / 口语 / 书面 / 短语）、考试与 NGSL 词表分级、IPA 读音、ECDICT 英汉释义，以及剔除了冗余跳转的维基词典清理版，在 [Releases](https://github.com/W1ght/english-yomitan/releases/latest) 下载
+- **[牛津短语动词词典 Yomitan 版](https://github.com/W1ght/oxford-phrasal-verbs-yomitan)**：本指南配套转换，英汉双解，一个短语动词一个词条；划 `put up with`、`putting it off`、`came across` 都能直接命中对应短语，适合放在 LDOCE5++ 之后专查短语动词，在 [Releases](https://github.com/W1ght/oxford-phrasal-verbs-yomitan/releases/latest) 下载
 - **[Merriam-Webster Unabridged for Yomitan](https://github.com/BilderLoong/yomitan-dictionary)**：韦氏完整版的 Yomitan 转换，收词和短语、习语极全，适合放在 LDOCE5++ 之后兜底查短语；导入后建议在 Yomitan 设置里关掉 `Part of speech filtering`，在 [Releases](https://github.com/BilderLoong/yomitan-dictionary/releases/latest) 下载
 - **[Wiktionary to Yomitan](https://yomidevs.github.io/wiktionary-to-yomitan/download/)**：基于维基词典构建的开源辞典包，本身合法免费，覆盖英英、英汉等多种语言方向，查词形变化与词源尤其好用
 
