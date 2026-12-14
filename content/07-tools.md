@@ -32,7 +32,7 @@ description: 只推荐四个：Fushi、Hoshi Reader、Anki 和物书堂辞書，
 
 **学英语需注意**：Fushi 的新手引导、推荐词典包以及官网的漫画 / 游戏 OCR 演示均以日语为主，英文场景下的 OCR 表现以实际体验为准。软件能查哪种语言取决于你导入的词典，学英语只需自行补齐英语词典：
 
-- **Yomitan 格式**：详见本站的 [Yomitan 词典指南](yomitan/#英语)，也可到 [Yomitan 辞典列表](https://yomitan.wiki/dictionaries/)挑选（英英、英汉均有）
+- **Yomitan 格式**：详见 [Yomitan 词典指南 · 英语](https://w1ght.github.io/yomitan-guide/#英语)，也可到 [Yomitan 辞典列表](https://yomitan.wiki/dictionaries/)挑选（英英、英汉均有）
 - **MDX 格式**：手头已有的 MDX 英语词典可直接导入，获取途径见[辞典与语料库](#盗版辞典)一章
 
 常用入口：[下载](https://fushi.moe/zh-cn/download) · [常见问题](https://fushi.moe/faq) · [导入辞典说明](https://fushi.moe/faq/dictionaries) · [GitHub](https://github.com/hajisensai/Fushi)

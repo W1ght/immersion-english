@@ -3,6 +3,9 @@
 用法:  pip install markdown-it-py
        python build.py            # 构建
        python build.py --serve    # 构建并在 http://127.0.0.1:8000 预览
+
+       # 把 yomitan-guide 的 README 构建成独立网站（yomitan-guide 仓库的 Pages 工作流用）
+       python build.py --guide path/to/README.md --out path/to/site
 """
 from __future__ import annotations
 
@@ -31,14 +34,26 @@ SITE = {
     "description": "一份中文写成的英语沉浸式学习指南，以 Refold 方法为理论基础。",
     "repo": "https://github.com/W1ght/immersion-english",
     "url": "https://w1ght.github.io/immersion-english/",
+    "mark": "E",
+    "footer": "以 Refold 方法为理论基础 · 参照《日语沉浸学习指南》结构改写",
+}
+
+# Yomitan 词典指南：覆盖日语、英语、韩语等多种语言，单独成站，和本站互相链接
+GUIDE = {
+    "name": "Yomitan Dictionaries",
+    "title": "Yomitan 词典指南",
+    "description": "常见 Yomitan 词典的来源、适用场景和推荐组合：日语、英语、韩语及其他语言。",
+    "repo": "https://github.com/W1ght/yomitan-guide",
+    "url": "https://w1ght.github.io/yomitan-guide/",
+    "mark": "Y",
+    "footer": "词典来源整理自 MarvNC、Shoui、Kuuuube、Wiktionary to Yomitan 和 FreeMdict",
 }
 
 # 单页之外的独立页面：pages/<slug>.md -> site/<slug>/index.html
-SUBPAGES = {
-    "yomitan": {
-        "nav": "Yomitan 词典指南",
-    },
-}
+SUBPAGES: dict[str, dict[str, str]] = {}
+
+# 搬走的页面：旧地址 site/<slug>/ 跳到新网址（保留 #小节）
+MOVED = {"yomitan": GUIDE["url"]}
 
 
 # Material Symbols（Apache-2.0）的 SVG 路径，24x24
@@ -244,8 +259,12 @@ def load(files: list[Path]) -> list[Chapter]:
     chapters = []
     for f in files:
         meta, body = parse_front_matter(f.read_text(encoding="utf-8"))
-        ch = Chapter(f.stem, meta["title"], meta.get("icon", "article"), meta.get("description", ""), body)
-        chapters.append(ch)
+        chapters.append(Chapter(f.stem, meta["title"], meta.get("icon", "article"), meta.get("description", ""), body))
+    return finish(chapters)
+
+
+def finish(chapters: list[Chapter]) -> list[Chapter]:
+    """分配锚点、渲染，并检查站内锚点都存在。"""
     ids = IdRegistry()
     for ch in chapters:  # 章节 id 先占位，小节同名时自动加后缀
         ch.id = ids.take(slugify(ch.title))
@@ -268,18 +287,32 @@ def load(files: list[Path]) -> list[Chapter]:
     return chapters
 
 
-def write_page(out_dir: Path, base: str, title: str, chapters: list[Chapter], sidebar: str, index: list[dict], links: list[tuple[str, str, str]]) -> None:
-    """base: 从这一页回到 site/ 根目录的相对前缀（"" 或 "../"）。"""
+def write_page(
+    site: dict[str, str],
+    root: Path,
+    out_dir: Path,
+    base: str,
+    title: str,
+    chapters: list[Chapter],
+    sidebar: str,
+    index: list[dict],
+    links: list[tuple[str, str, str]],
+    wide: bool,
+) -> None:
+    """root: 网站根目录（放 assets/）；base: 从这一页回到根目录的相对前缀（"" 或 "../"）。"""
     out_dir.mkdir(parents=True, exist_ok=True)
     tpl = (THEME / "base.html").read_text(encoding="utf-8")
     page = (
         tpl.replace("{{title}}", html.escape(title))
-        .replace("{{description}}", html.escape(chapters[0].description if base else SITE["description"]))
-        .replace("{{site_name}}", SITE["name"])
-        .replace("{{repo}}", SITE["repo"])
+        .replace("{{description}}", html.escape(chapters[0].description if base else site["description"]))
+        .replace("{{site_name}}", site["name"])
+        .replace("{{site_title}}", html.escape(site["title"]))
+        .replace("{{site_mark}}", site["mark"])
+        .replace("{{footer}}", html.escape(site["footer"]))
+        .replace("{{repo}}", site["repo"])
         .replace("{{sidebar}}", sidebar)
         .replace("{{drawer_links}}", "".join(f'<a class="drawer-link" href="{h}">{icon(i)}<span>{html.escape(l)}</span></a>' for h, l, i in links))
-        .replace("{{body_class}}", "page-wide" if base else "")
+        .replace("{{body_class}}", "page-wide" if wide else "")
         .replace("{{chapters}}", "\n".join(chapter_html(ch, n) for n, ch in enumerate(chapters, 1)))
         .replace("{{year}}", str(date.today().year))
     )
@@ -288,24 +321,28 @@ def write_page(out_dir: Path, base: str, title: str, chapters: list[Chapter], si
     # 每页一份搜索索引（含其他页面的条目），文件名按内容哈希区分
     data = ("window.SEARCH_INDEX=" + json.dumps(index, ensure_ascii=False) + ";").encode("utf-8")
     name = f"search-index-{hashlib.sha1(data).hexdigest()[:8]}.js"
-    (OUT / "assets" / name).write_bytes(data)
+    (root / "assets" / name).write_bytes(data)
     page = page.replace('"assets/search-index.js"', f'"{base}assets/{name}"')
     # 资源地址带上内容哈希，更新后浏览器不会继续用旧缓存
     for asset in ("palette.css", "style.css", "app.js"):
-        digest = hashlib.sha1((OUT / "assets" / asset).read_bytes()).hexdigest()[:8]
+        digest = hashlib.sha1((root / "assets" / asset).read_bytes()).hexdigest()[:8]
         page = page.replace(f'"assets/{asset}"', f'"{base}assets/{asset}?v={digest}"')
     (out_dir / "index.html").write_text(page, encoding="utf-8")
+
+
+def fresh_site(root: Path) -> None:
+    if root.exists():
+        shutil.rmtree(root)
+    (root / "assets").mkdir(parents=True)
+    for f in ("palette.css", "style.css", "app.js"):
+        shutil.copy(THEME / f, root / "assets" / f)
 
 
 def build() -> None:
     chapters = load(sorted(CONTENT.glob("*.md")))
     subs = {slug: load([PAGES / f"{slug}.md"]) for slug in SUBPAGES}
 
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    (OUT / "assets").mkdir(parents=True)
-    for f in ("palette.css", "style.css", "app.js"):
-        shutil.copy(THEME / f, OUT / "assets" / f)
+    fresh_site(OUT)
 
     main_entries = [e for ch in chapters for e in search_entries(ch)]
     sub_entries = {slug: [e for ch in chs for e in search_entries(ch, cap=6000)] for slug, chs in subs.items()}
@@ -313,10 +350,10 @@ def build() -> None:
     def shifted(entries: list[dict], prefix: str) -> list[dict]:
         return [{**e, "u": prefix + e["u"]} for e in entries]
 
-    # 主页面：搜索框下方放各独立页面的入口按钮
-    links = [(f"{slug}/", cfg["nav"], "book") for slug, cfg in SUBPAGES.items()]
+    # 主页面：搜索框下方放各独立页面和词典指南的入口按钮
+    links = [(f"{slug}/", cfg["nav"], "book") for slug, cfg in SUBPAGES.items()] + [(GUIDE["url"], GUIDE["title"], "book")]
     index = main_entries + [e for slug, es in sub_entries.items() for e in shifted(es, f"{slug}/")]
-    write_page(OUT, "", SITE["title"], chapters, sidebar_html(chapters), index, links)
+    write_page(SITE, OUT, OUT, "", SITE["title"], chapters, sidebar_html(chapters), index, links, wide=False)
 
     for slug, chs in subs.items():
         back = [("../", "返回学习指南", "arrow_back")]
@@ -325,7 +362,10 @@ def build() -> None:
             e for s, es in sub_entries.items() if s != slug for e in shifted(es, f"../{s}/")
         ]
         title = f"{chs[0].title} · {SITE['title']}"
-        write_page(OUT / slug, "../", title, chs, sidebar_html(chs), index, back + others)
+        write_page(SITE, OUT, OUT / slug, "../", title, chs, sidebar_html(chs), index, back + others, wide=True)
+
+    for slug, url in MOVED.items():
+        write_redirect(OUT / slug / "index.html", url)
 
     # 旧的分章节地址跳转到单页对应位置（保留 #小节）
     for ch in chapters:
@@ -338,15 +378,55 @@ def build() -> None:
             encoding="utf-8",
         )
 
-    print(f"built {1 + len(subs)} pages ({len(chapters)} chapters + {', '.join(subs)}), {len(index)} search entries -> {OUT}")
+    print(f"built {1 + len(subs)} pages ({len(chapters)} chapters), {len(MOVED)} redirects, {len(index)} search entries -> {OUT}")
+
+
+def write_redirect(path: Path, url: str) -> None:
+    """搬走页面的旧地址：带着 #小节 跳到新网址。"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    target = json.dumps(url)
+    path.write_text(
+        f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>已迁移</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{html.escape(url)}">
+<script>location.replace({target} + location.hash);</script>
+</head><body><a href="{html.escape(url)}">{html.escape(url)}</a></body></html>''',
+        encoding="utf-8",
+    )
+
+
+def guide_chapter(readme: Path) -> Chapter:
+    """yomitan-guide 的 README：第一行 # 标题作章名，分隔线在网页里多余。"""
+    text = readme.read_text(encoding="utf-8").replace("\r\n", "\n")
+    m = re.match(r"# (.*)\n+", text)
+    title = m[1].strip() if m else GUIDE["title"]
+    body = re.sub(r"(?m)^---\n\n?", "", text[m.end():] if m else text)
+    return Chapter("yomitan", title, "book", GUIDE["description"], body.strip() + "\n")
+
+
+def build_guide(readme: Path, out: Path) -> None:
+    chapters = finish([guide_chapter(readme)])
+    fresh_site(out)
+    index = [e for ch in chapters for e in search_entries(ch, cap=6000)]
+    links = [(SITE["url"], SITE["title"], "north_east")]
+    write_page(GUIDE, out, out, "", GUIDE["title"], chapters, sidebar_html(chapters), index, links, wide=True)
+    print(f"built {GUIDE['title']}, {len(index)} search entries -> {out}")
+
+
+def arg(name: str) -> str | None:
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
 
 
 if __name__ == "__main__":
-    build()
+    guide = arg("--guide")
+    out = Path(arg("--out") or (ROOT / "site-guide" if guide else OUT)).resolve()
+    if guide:
+        build_guide(Path(guide), out)
+    else:
+        build()
     if "--serve" in sys.argv:
         import functools
         import http.server
 
-        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(OUT))
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
         print("serving http://127.0.0.1:8000")
         http.server.ThreadingHTTPServer(("127.0.0.1", 8000), handler).serve_forever()
