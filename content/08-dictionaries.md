@@ -18,11 +18,11 @@ description: 正版辞典（物书堂与官方在线辞典）、免费与第三�
 | **剑桥（Cambridge）** | 免费在线版体验很好，同时提供英英与英汉双解，随查随用很方便 |
 | **Britannica Dictionary（原韦氏学习词典）** | 偏重美式英语，在线版完全免费，释义简洁明快 |
 
-**目前最推荐的主力辞典是 LDOCE5++**（朗文当代第 5 版增强版）：释义对学习者最友好，且英汉双解版与纯英文版均有制作精良的 Yomitan 现成包，导入 Fushi 或 Hoshi Reader 就能直接查词制卡，下载地址见下文[「Yomitan 辞典」](#yomitan-辞典)。
+**目前最推荐的主力词典是 LDOCE5++**（朗文当代第 5 版增强版）：释义对学习者最友好，且英汉双解版与纯英文版均有制作精良的 Yomitan 现成包，导入 Fushi 或 Hoshi Reader 就能直接查词制卡，下载地址见下文 [Yomitan 辞典](#yomitan-辞典)。
 
 起步阶段可以用英汉双解平稳过渡，但一旦发现自己已经能顺畅读懂英文释义，就果断切到纯英英版，别再依赖中文兜底。
 
-**短语和习语多查不到时，再补两类词典**：一是韦氏系列（偏美式，大学词典和完整版收的短语、习语远多于学习型词典）；二是**牛津短语动词词典**（*Oxford Phrasal Verbs Dictionary*），以动词为纲列出全部短语动词搭配，专治 `put up with`、`come across` 这类拆开每个词都认识、合起来不懂的表达。具体版本见下文[「MDX 辞典」](#mdx-辞典)和[「Yomitan 辞典」](#yomitan-辞典)。
+**遇到短语和习语常查不到时，再补两类词典**：一是韦氏系列（偏美式，大学词典和完整版收录的短语、习语远多于学习型词典）；二是**牛津短语动词词典**（*Oxford Phrasal Verbs Dictionary*），以动词为纲列出全部短语动词搭配，专治 `put up with`、`come across` 这类拆开每个词都认识、合起来不懂的表达。具体版本见下文 [MDX 辞典](#mdx-辞典)与 [Yomitan 辞典](#yomitan-辞典)。
 
 ## 正版辞典
 
@@ -48,7 +48,9 @@ description: 正版辞典（物书堂与官方在线辞典）、免费与第三�
 
 此外，物书堂还上架了大批面向日语母语者的**英和 / 和英**辞典（如ジーニアス、ウィズダム、リーダーズ等）。如果你同时在学日语，可以顺手逛逛[物书堂辞典一览](https://www.monokakido.jp/ja/dictionaries/)。
 
-### 官方在线辞典（免费）
+### 官方在线辞典
+
+除 OED 需付费订阅外，以下官方在线词典均可免费查阅：
 
 | 辞典 | 特点与适用场景 |
 | --- | --- |
@@ -69,27 +71,27 @@ description: 正版辞典（物书堂与官方在线辞典）、免费与第三�
 ### MDX 辞典
 
 - **[FreeMdict 论坛](https://forum.freemdict.com)**：中文圈最活跃的 MDX 辞典社区。牛津、朗文、柯林斯、韦氏等主流辞典几乎都有热心网友精排的 MDX 版本，英汉双解资源也极其丰富；前文首推的 `LDOCE5++ V2.15 En-Cn` 正是出自这里。补短语推荐以下几本：
-  - **[牛津短语动词词典 第 2 版（重构版）](https://forum.freemdict.com/t/topic/44856)**：英汉双解，排版重构得清爽易读，不需要 mdd；用 Yomitan 的话装下文的 Yomitan 版
-  - **[韦氏高阶英汉双解完美版（MALDPE）](https://forum.freemdict.com/t/topic/25795)**：韦氏学习词典的双解版，释义浅、偏美式；作者在欧路词典上测试，配置页等脚本功能在其他 App 可能不全；用 Yomitan 的话装下文的 Yomitan 版
-  - **[韦氏大学词典 第 11 版（Collegiate）](https://downloads.freemdict.com/Recommend/Collections/Merriam-Webster/)**：面向母语者，比学习型词典难，短语、习语覆盖好；另有带图片和发音的 Pic&Sound 版
+  - **[牛津短语动词词典 第 2 版（重构版）](https://forum.freemdict.com/t/topic/44856)**：英汉双解，排版重构得清爽易读，无需配套 `.mdd` 资源文件；使用 Yomitan / Fushi 建议直接装下文的 Yomitan 版
+  - **[韦氏高阶英汉双解完美版（MALDPE）](https://forum.freemdict.com/t/topic/25795)**：韦氏高阶学习词典的英汉双解版，释义浅显、偏美式；原帖主要在欧路词典下测试，部分脚本配置功能在其他软件中可能不完整；使用 Yomitan / Fushi 建议直接装下文的 Yomitan 版
+  - **[韦氏大学词典 第 11 版（Collegiate）](https://downloads.freemdict.com/Recommend/Collections/Merriam-Webster/)**：面向母语者的案头词典，释义比学习型词典深，但短语与习语覆盖极佳；另提供含图片和真人发音的 Pic&Sound 版
 
 ### Yomitan 辞典
 
 - **[Yomitan 词典指南 · 英语部分](https://w1ght.github.io/yomitan-guide/#英语)**：本站作者整理的中文选型与组合建议，直接按推荐搭配导入即可上手
-- **[Google Drive 词典合集](https://drive.google.com/drive/folders/1ucvvalYgDn5AegyNVA6SxmdQCInIAYF9)**：下面几项本指南配套的词典（朗文、牛津、柯林斯、韦氏、搭配 / 近义词 / 语法、词频分级）全部放在一个网盘文件夹，按用途分好类，可以一次打包下载；每本都带 GitHub 更新地址，导入后在 Yomitan / Fushi 里检查更新即可拿到新版
+- **[Google Drive 词典合集](https://drive.google.com/drive/folders/1ucvvalYgDn5AegyNVA6SxmdQCInIAYF9)**：本指南配套转换与修订的词典（朗文、牛津、柯林斯、韦氏、搭配 / 近义词 / 语法、词频与分级）均按用途分类整理在同一网盘目录中，支持整夹一键打包下载；每个词典包均内置 GitHub 更新地址，导入后在 Yomitan 或 Fushi 中检查更新即可获取新版
 - **[LDOCE5++ for Yomitan](https://github.com/zitons/LDOCE5pp-EnCn-for-Yomitan)（首选）**：将朗文当代 5++ 精制为 Yomitan 格式，提供英汉双解与纯英文两个版本（均含标准 / 紧凑排版），完整保留音标、核心词等级以及口语 / 书面词频标记，在 [Releases](https://github.com/zitons/LDOCE5pp-EnCn-for-Yomitan/releases/latest) 直接下载
 - **[MarvNC/yomitan-dictionaries](https://github.com/MarvNC/yomitan-dictionaries)**：目前收录最全的英文 Yomitan 词典导航页，其中 [English-English 一节](https://github.com/MarvNC/yomitan-dictionaries#english-english)汇集了牛津高阶、朗文、剑桥、麦克米伦等主流英英辞典
-- **[English Yomitan 词典包](https://github.com/W1ght/english-yomitan)**：本指南配套整理的开源英语工具包，涵盖多维度词频（综合 / 口语 / 书面 / 短语）、考试与 NGSL 词表分级、IPA 读音、ECDICT 英汉释义，以及剔除了冗余跳转的维基词典清理版，在 [Releases](https://github.com/W1ght/english-yomitan/releases/latest) 下载
-- **[牛津短语动词词典 Yomitan 版](https://github.com/W1ght/oxford-phrasal-verbs-yomitan)**：本指南配套转换，英汉双解，一个短语动词一个词条；划 `put up with`、`putting it off`、`came across` 都能直接命中对应短语，适合放在 LDOCE5++ 之后专查短语动词，在 [Releases](https://github.com/W1ght/oxford-phrasal-verbs-yomitan/releases/latest) 下载
-- **[韦氏高阶英汉双解 Yomitan 版](https://github.com/W1ght/mw-advanced-learners-yomitan)**：本指南配套转换，韦氏学习词典的英汉双解版，偏美式；清理掉原网页残留，短语动词和习语单独成条，沿用韦氏官网配色，在 [Releases](https://github.com/W1ght/mw-advanced-learners-yomitan/releases/latest) 下载
-- **[Merriam-Webster Unabridged Yomitan 版](https://github.com/W1ght/mw-unabridged-yomitan)**：本指南配套转换，韦氏完整版，收词和短语、习语极全，适合放在 LDOCE5++ 之后兜底；同形词分条、词源折叠，变形和词条内的派生短语都能直接查，在 [Releases](https://github.com/W1ght/mw-unabridged-yomitan/releases/latest) 下载
-- **[物書堂词典 Yomitan 版](https://github.com/W1ght/monokakido-yomitan)**：本指南配套转换，从物書堂 App 版数据重新转出五本：**柯林斯高阶英汉双解**（带 CEFR 等级、句型和同类词，适合做 LDOCE5++ 之后的第二本双解）、Collins English Dictionary 2024（英式大词典兜底）、Oxford Collocations Dictionary（查搭配）、Oxford Learner's Thesaurus（辨近义词）、Practical English Usage（查语法用法）；保留物書堂原版排版，派生词和短语都能直接查到所在段落，同一仓库还转出了新明解、岩波、新選等 11 本日语词典（见 [Yomitan 词典指南 · 日语](https://w1ght.github.io/yomitan-guide/#日语词典)），在 [Releases](https://github.com/W1ght/monokakido-yomitan/releases/latest) 下载
-- **[英语商业词典修订版](https://github.com/W1ght/english-yomitan-commercial)**：LDOCE5++、OALD10、ライトハウス英和、研究社新英和大辞典的修订版（补全变形还原、修坏词头），另有 OALD 分级和 COCA 词频，在 [Releases](https://github.com/W1ght/english-yomitan-commercial/releases/latest) 下载
-- **[Wiktionary to Yomitan](https://yomidevs.github.io/wiktionary-to-yomitan/download/)**：基于维基词典构建的开源辞典包，本身合法免费，覆盖英英、英汉等多种语言方向，查词形变化与词源尤其好用
+- **[English Yomitan 词典包](https://github.com/W1ght/english-yomitan)**：本指南配套整理的开源英语工具包（合法免费），涵盖多维度词频（综合 / 口语 / 书面 / 短语）、考试与 NGSL 词表分级、IPA 读音、ECDICT 英汉释义，以及剔除了冗余跳转的维基词典清理版，在 [Releases](https://github.com/W1ght/english-yomitan/releases/latest) 下载
+- **[牛津短语动词词典 Yomitan 版](https://github.com/W1ght/oxford-phrasal-verbs-yomitan)**：本指南配套转换，英汉双解，每个短语动词单独成条；查询 `put up with`、`putting it off`、`came across` 等变形均可直接命中，适合排在 LDOCE5++ 之后专查短语动词，在 [Releases](https://github.com/W1ght/oxford-phrasal-verbs-yomitan/releases/latest) 下载
+- **[韦氏高阶英汉双解 Yomitan 版](https://github.com/W1ght/mw-advanced-learners-yomitan)**：本指南配套转换，韦氏高阶学习词典的英汉双解版，偏美式；已清理原网页残留，短语动词与习语均单独成条，沿用韦氏官网配色，在 [Releases](https://github.com/W1ght/mw-advanced-learners-yomitan/releases/latest) 下载
+- **[Merriam-Webster Unabridged Yomitan 版](https://github.com/W1ght/mw-unabridged-yomitan)**：本指南配套转换，韦氏完整版，收词与短语、习语覆盖极全，适合排在 LDOCE5++ 之后兜底；同形词分条、词源默认折叠，词形变化与词条内的派生短语均可直接查询，在 [Releases](https://github.com/W1ght/mw-unabridged-yomitan/releases/latest) 下载
+- **[物书堂词典 Yomitan 版](https://github.com/W1ght/monokakido-yomitan)**：本指南配套转换，从物书堂 App 数据重新转出五本英语工具书——**柯林斯高阶英汉双解**（含 CEFR 等级、句型与同类词，适合作为 LDOCE5++ 之后的第二本双解）、Collins English Dictionary 2024（英式大词典兜底）、Oxford Collocations Dictionary（查搭配）、Oxford Learner's Thesaurus（辨近义词）与 Practical English Usage（查语法用法）；保留原版排版，派生词与短语均可直达所在段落。同仓库另转换了新明解、岩波、新選等 11 本日语词典（见 [Yomitan 词典指南 · 日语](https://w1ght.github.io/yomitan-guide/#日语词典)），在 [Releases](https://github.com/W1ght/monokakido-yomitan/releases/latest) 下载
+- **[英语商业词典修订版](https://github.com/W1ght/english-yomitan-commercial)**：对 LDOCE5++、OALD10 及两本英和辞典（ライトハウス英和、研究社新英和大辞典）的修订版，补全词形还原规则并修复损坏词头；同仓库另附 OALD 词汇分级与 COCA 词频，在 [Releases](https://github.com/W1ght/english-yomitan-commercial/releases/latest) 下载
+- **[Wiktionary to Yomitan](https://yomidevs.github.io/wiktionary-to-yomitan/download/)**：基于维基词典构建的开源辞典包（合法免费），覆盖英英、英汉等多种语言方向，查词形变化与词源尤其好用
 
 ## 语料查询
 
-当你拿不准一个表达“母语者到底这么说不说”、或者想看看某个词在真实语境里怎么用时，语料库比任何词典都更有说服力。
+当你拿不准一个表达“母语者到底会不会这么说”、或者想看看某个词在真实语境里怎么用时，语料库比任何词典都更有说服力。
 
 ### 语料库
 

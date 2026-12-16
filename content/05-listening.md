@@ -30,13 +30,13 @@ description: 通勤和做家务时的泛听利器，以及“边听边读”的�
 
 | 难度 | 推荐节目 | 特点 |
 | --- | --- | --- |
-| 入门 | BBC [*6 Minute English*](https://www.bbc.co.uk/learningenglish/english/features/6-minute-english) | 每期仅 6 分钟，话题轻松，附完整逐字稿 |
-| 入门 | [*Luke's English Podcast*](https://teacherluke.co.uk) | 英音主播，专为学习者打造，更新多年、体量极大 |
-| 中级 | [*All Ears English*](https://www.allearsenglish.com) | 美音对谈，聚焦真实日常表达与文化细节 |
-| 中级 | [*The Daily*](https://www.nytimes.com/column/the-daily)（《纽约时报》） | 深度新闻播客，语速清晰规范，官网提供逐字稿 |
-| 高级 | [*Lex Fridman Podcast*](https://lexfridman.com/podcast/)、[*Hardcore History*](https://www.dancarlin.com/hardcore-history-series/) 等 | 长篇深度访谈与历史叙事，信息量和时长都很硬核 |
+| 入门 | BBC [*6 Minute English*](https://www.bbc.co.uk/learningenglish/english/features/6-minute-english) | 每期仅 6 分钟，语速适中、话题轻松，附完整逐字稿与词汇讲解 |
+| 初中级 | [*Luke's English Podcast*](https://teacherluke.co.uk) | 英音主播，面向学习者但接近真实聊天节奏，更新多年、体量极大 |
+| 中级 | [*All Ears English*](https://www.allearsenglish.com) | 美音对谈，每期十来分钟，聚焦真实日常表达与文化细节 |
+| 中高级 | [*The Daily*](https://www.nytimes.com/column/the-daily)（《纽约时报》） | 面向母语者的深度新闻播客，语速清晰规范，官网提供逐字稿 |
+| 高级 | [*Lex Fridman Podcast*](https://lexfridman.com/podcast/)、[*Hardcore History*](https://www.dancarlin.com/hardcore-history-series/) 等 | 长篇深度访谈与历史叙事，单期动辄数小时，信息量和用词都很硬核 |
 
-- 遇到附带逐字稿（Transcript）的节目，可以**先泛听一遍再对照文稿查漏补缺**，或者先读完文稿再听，把声音和文字牢牢挂上钩
+- 遇到附带逐字稿（Transcript）的节目，可以**先泛听一遍再对照文稿查漏补缺**，或者先读完文稿再听，把声音和文字牢牢挂上钩（Apple Podcasts 和 Spotify 现已为不少英文播客提供自动同步逐字稿）
 
 ## 有声书
 

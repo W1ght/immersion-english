@@ -17,7 +17,7 @@ description: 只推荐四个：Fushi、Hoshi Reader、Anki 和物书堂辞書，
 
 ### Fushi
 
-[Fushi](https://fushi.moe/zh-cn/) 是一款免费开源（GPLv3）的**一站式**（All in One）沉浸学习应用，覆盖 Windows、macOS、Linux、Android 和 iOS 五大平台，全部功能免费、无任何内购。从**获取语料**到**背卡复习**，整套流程都收拢在同一个应用里，无需再东拼西凑播放器、阅读器和背词软件：
+[Fushi](https://fushi.moe/zh-cn/) 是一款开源（GPLv3）的**一站式**（All in One）沉浸学习应用，覆盖 Windows、macOS、Linux、Android 和 iOS 五大平台，全部功能免费且无任何内购。从**获取语料**到**背卡复习**，整套流程都收拢在同一个应用里，无需再东拼西凑播放器、阅读器和背词软件：
 
 - **找资源与下载**：内置搜索，接入 BT 站或 Torznab 索引器后可整季下载、订阅追更并自动入库；也支持直连 Jellyfin / Emby / Plex，或通过 Mihon / Aniyomi 扩展在线看视频与漫画（iOS 版受 App Store 政策限制，不含在线源与下载功能）
 - **视频**：内外挂字幕均支持，点字幕中的单词即可查义，支持逐句跳转、单句复读，以及开启副字幕作双语过渡
@@ -32,7 +32,7 @@ description: 只推荐四个：Fushi、Hoshi Reader、Anki 和物书堂辞書，
 
 **学英语需注意**：Fushi 的新手引导、推荐词典包以及官网的漫画 / 游戏 OCR 演示均以日语为主，英文场景下的 OCR 表现以实际体验为准。软件能查哪种语言取决于你导入的词典，学英语只需自行补齐英语词典：
 
-- **Yomitan 格式**：详见 [Yomitan 词典指南 · 英语](https://w1ght.github.io/yomitan-guide/#英语)，也可到 [Yomitan 辞典列表](https://yomitan.wiki/dictionaries/)挑选（英英、英汉均有）
+- **Yomitan 格式**：详见 [Yomitan 词典指南 · 英语](https://w1ght.github.io/yomitan-guide/#英语)，也可到 [Yomitan 词典列表](https://yomitan.wiki/dictionaries/)挑选（英英、英汉均有）
 - **MDX 格式**：手头已有的 MDX 英语词典可直接导入，获取途径见[辞典与语料库](#盗版辞典)一章
 
 常用入口：[下载](https://fushi.moe/zh-cn/download) · [常见问题](https://fushi.moe/faq) · [导入辞典说明](https://fushi.moe/faq/dictionaries) · [GitHub](https://github.com/hajisensai/Fushi)
@@ -67,7 +67,7 @@ description: 只推荐四个：Fushi、Hoshi Reader、Anki 和物书堂辞書，
 
 ### 复习算法：推荐 RWKV
 
-排程算法的核心任务只有一个：**尽可能准确地预测你此刻还记不记得这张卡。**[Fushi 的技术说明](https://fushi.moe/faq/rwkv)引用了公开评测基准 [srs-benchmark](https://github.com/open-spaced-repetition/srs-benchmark)（基于约一万名 Anki 用户、超过 5 亿条真实复习记录）的对比数据：
+排程算法的核心任务只有一个：**尽可能准确地预测你此刻还记不记得这张卡**。[Fushi 的技术说明](https://fushi.moe/faq/rwkv)引用了公开评测基准 [srs-benchmark](https://github.com/open-spaced-repetition/srs-benchmark)（基于约一万名 Anki 用户、超过 5 亿条真实复习记录）的对比数据：
 
 | 算法 | AUC（越高越准） |
 | --- | --- |
@@ -100,9 +100,9 @@ RWKV 是一个预训练好的神经网络模型：它不需要你先攒几个月
 
 这两套卡组均按义项拆卡，遇到早已烂熟于心的词义，直接暂停（Suspend）跳过，把时间省给真正陌生的词。
 
-#### Anki 常见问题
+### 背卡常见问题
 
-**1. 导入卡组时报错怎么办？**
+**1. Anki 导入卡组时报错怎么办？**
 
 绝大多数情况是从第三方网站下到了过旧的 Anki 版本。请卸载后前往[官网](https://apps.ankiweb.net)下载最新版。
 

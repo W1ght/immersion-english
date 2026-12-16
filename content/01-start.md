@@ -14,7 +14,7 @@ description: 这份指南的目标、适用人群，以及作为理论基础的 
 
 本指南以 **Refold 方法**为理论框架，这套方法适用于任意一门第二语言。
 
-如果你还不了解它，建议先通读 **Refold 路线图（必看）**。英文原版见 [refold.la/roadmap](https://refold.la/roadmap)，中文译本由 [Thoughts Memo](https://www.zhihu.com/people/L.M.Sherlock) 翻译：
+如果你还不了解它，建议先通读 **Refold 路线图**（必看）。英文原版见 [refold.la/roadmap](https://refold.la/roadmap)，中文译本由 [Thoughts Memo](https://www.zhihu.com/people/L.M.Sherlock) 翻译：
 
 | 版本 | 中文译本 |
 | --- | --- |
@@ -26,7 +26,7 @@ description: 这份指南的目标、适用人群，以及作为理论基础的 
 整套方法的核心只有四句话：
 
 1. **大量可理解输入**是语言习得的根本来源，语法书和词表只是起步用的脚手架。
-2. 用 **间隔重复工具（SRS，如 Fushi 复习或 Anki）** 记住沉浸中真正遇到的生词，而不是埋头从头背完一本单词书。
+2. 用**间隔重复工具**（SRS，如 Fushi 复习或 Anki）记住沉浸中真正遇到的生词，而不是埋头背完一整本单词书。
 3. **先输入，后输出**。输入积累到一定体量，口语和写作自然会顺畅得多。
 4. 选**自己真心想看、想听**的内容——能不能长久坚持，比任何技巧都重要。
 
