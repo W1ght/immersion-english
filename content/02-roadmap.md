@@ -50,7 +50,7 @@ description: 我适合沉浸吗？什么是沉浸？从搭建工具到上手实�
 
 ### 第 1 步：判断起点，补好发音
 
-和学日语得从五十音起步不同，绝大多数英语学习者都**不是零基础**——在学校学过好几年，题能做对不少，但真到听和说就卡壳。可以先去 [testyourvocab.com](https://www.testyourvocab.com)（或背单词 App 自带测试）粗略测一下被动词汇量，心里有个底就行，不必太较真：
+和学日语得从五十音起步不同，绝大多数英语学习者都**不是零基础**——在学校学过好几年，题能做对不少，但真到听和说就卡壳。可以先用 [Preply 词汇量测试](https://preply.com/en/learn/english/test-your-vocab)（原 TestYourVocab 新址）或 [ArealMe 词汇量测试](https://www.arealme.com/vocabulary-size-test/en/) 粗略测一下被动词汇量，也可以直接做 [剑桥官方 CEFR 水平测试](https://www.cambridgeenglish.org/test-your-english/general-english/)（或背单词 App 自带的测试）——心里有个底就行，不必太较真：
 
 | 被动词汇量 | 大致水平（CEFR） | 建议起步方式 |
 | --- | --- | --- |
