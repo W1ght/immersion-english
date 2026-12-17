@@ -78,7 +78,8 @@ description: 正版辞典（物书堂与官方在线辞典）、免费与第三�
 ### Yomitan 辞典
 
 - **[Yomitan 词典指南 · 英语部分](https://w1ght.github.io/yomitan-guide/#英语)**：本站作者整理的中文选型与组合建议，直接按推荐搭配导入即可上手
-- **[Google Drive 词典合集](https://drive.google.com/drive/folders/1ucvvalYgDn5AegyNVA6SxmdQCInIAYF9)**：本指南配套转换与修订的词典（朗文、牛津、柯林斯、韦氏、搭配 / 近义词 / 语法、词频与分级）均按用途分类整理在同一网盘目录中，支持整夹一键打包下载；每个词典包均内置 GitHub 更新地址，导入后在 Yomitan 或 Fushi 中检查更新即可获取新版
+- **[Google Drive 词典合集](https://drive.google.com/drive/folders/1ucvvalYgDn5AegyNVA6SxmdQCInIAYF9)**：本指南配套转换与修订的词典（朗文、牛津、柯林斯、韦氏、搭配 / 近义词 / 语法、词频与分级）及离线发音库均按用途分类整理在同一网盘目录中，支持整夹一键打包下载；每个词典包均内置 GitHub 更新地址，导入后在 Yomitan 或 Fushi 中检查更新即可获取新版
+- **[英语离线发音库](https://drive.google.com/file/d/1ce4A_6ptl6CPtroMyIPQilYPEg7OTzVd/view)**（`english_audio_us_uk.db`，约 7.3 GB）：Local Audio Server（`android.db`）格式的离线真人发音库，收录约 29.5 万词、英美音分开标注（涵盖 OALD10、Cambridge EPD18、Longman LPD3、Merriam-Webster、Collins 与 Vocabulary.com，已清理静音与例句杂音）；Fushi 可在本地音频数据库设置中直接添加，Yomitan 配合 [Local Audio Server](https://github.com/yomidevs/local-audio-yomichan) 使用（也可从[发音目录](https://drive.google.com/drive/folders/1eXPkZFwRDtElBgna1v6POX0hUw4Q6_P-)查看，详情见 [Yomitan 词典指南 · 英语离线发音库](https://w1ght.github.io/yomitan-guide/#英语离线发音库)）
 - **[LDOCE5++ for Yomitan](https://github.com/zitons/LDOCE5pp-EnCn-for-Yomitan)（首选）**：将朗文当代 5++ 精制为 Yomitan 格式，提供英汉双解与纯英文两个版本（均含标准 / 紧凑排版），完整保留音标、核心词等级以及口语 / 书面词频标记，在 [Releases](https://github.com/zitons/LDOCE5pp-EnCn-for-Yomitan/releases/latest) 直接下载
 - **[MarvNC/yomitan-dictionaries](https://github.com/MarvNC/yomitan-dictionaries)**：目前收录最全的英文 Yomitan 词典导航页，其中 [English-English 一节](https://github.com/MarvNC/yomitan-dictionaries#english-english)汇集了牛津高阶、朗文、剑桥、麦克米伦等主流英英辞典
 - **[English Yomitan 词典包](https://github.com/W1ght/english-yomitan)**：本指南配套整理的开源英语工具包（合法免费），涵盖多维度词频（综合 / 口语 / 书面 / 短语）、考试与 NGSL 词表分级、IPA 读音、ECDICT 英汉释义，以及剔除了冗余跳转的维基词典清理版，在 [Releases](https://github.com/W1ght/english-yomitan/releases/latest) 下载
