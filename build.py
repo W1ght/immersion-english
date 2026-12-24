@@ -42,7 +42,7 @@ SITE = {
 GUIDE = {
     "name": "Yomitan Dictionaries",
     "title": "Yomitan 词典指南",
-    "description": "常见 Yomitan 词典的来源、适用场景和推荐组合：日语、英语、韩语及其他语言。",
+    "description": "常见 Yomitan 词典的来源与特性：日语、英语、韩语及其他语言。",
     "repo": "https://github.com/W1ght/yomitan-guide",
     "url": "https://w1ght.github.io/yomitan-guide/",
     "mark": "Y",
